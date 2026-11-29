@@ -1,3 +1,77 @@
+/* ===== SHARED HEADER AND LOGO ===== */
+
+.header {
+    width: 100%;
+    min-height: 165px;
+    background: white;
+    padding: 25px 9%;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.logo {
+    color: #0b1d50;
+}
+
+.logo h1 {
+    font-family: Arial, sans-serif;
+    font-size: 52px;
+    font-weight: 800;
+    margin: 0;
+    color: #0b1d50;
+}
+
+.logo h1 span {
+    color: #625cf0;
+}
+
+.logo p {
+    font-size: 21px;
+    font-weight: bold;
+    margin-top: 12px;
+    color: #0b1d50;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.navigation a {
+    color: #0b1d50;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.navigation a:hover,
+.navigation a.active {
+    color: #625cf0;
+}
+
+@media (max-width: 750px) {
+    .header {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px 5%;
+    }
+
+    .logo h1 {
+        font-size: 42px;
+    }
+
+    .navigation {
+        gap: 15px;
+    }
+}
 
 /* Grade Tracker Layout */
 .grade-dashboard {
@@ -196,7 +270,7 @@
     text-align: left;
 }
 
-/* Center the academic progress display within its panel. */
+/* Center the academic progress display within its panel */
 .grade-panel:has(#progressBar) {
     text-align: center;
 }
