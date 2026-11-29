@@ -1,272 +1,301 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-   <meta charset="UTF-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-   <title>UniMate | Task Manager</title>
+    <title>UniMate | Task Manager</title>
 
-   <link rel="preconnect" href="https://fonts.googleapis.com">
-   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-   <link rel="stylesheet" href="css/style.css">
-   <link rel="stylesheet" href="css/tasks.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/tasks.css">
 </head>
 
 <body>
 
-   <!-- HEADER AND NAVIGATION -->
-   <header class="header">
+    <!-- HEADER -->
+    <header class="header">
 
-       <div class="logo">
-           <h1>UniMate<span>.</span></h1>
-           <p>Your university companion</p>
-       </div>
+        <div class="logo">
+            <h1>UniMate<span>.</span></h1>
+            <p>Your university companion</p>
+        </div>
 
-       <nav class="navigation">
-           <a href="index.html">Home</a>
-           <a href="timetable.html">Timetable</a>
-           <a href="tasks.html" class="active">Tasks</a>
-           <a href="study-groups.html">Study Groups</a>
-           <a href="grades.html">Grade Tracker</a>
-       </nav>
+        <nav class="navigation">
+            <a href="index.html">Home</a>
+            <a href="timetable.html">Timetable</a>
+            <a href="tasks.html" class="active">Tasks</a>
+            <a href="study-groups.html">Study Groups</a>
+            <a href="grades.html">Grade Tracker</a>
+        </nav>
 
-   </header>
+    </header>
 
 
-   <!-- MAIN CONTENT -->
-   <main class="task-dashboard">
+    <!-- MAIN CONTENT -->
+    <main class="task-dashboard">
 
-       <!-- PAGE INTRODUCTION -->
-       <section class="welcome">
+        <!-- WELCOME BANNER -->
+        <section class="welcome">
 
-           <div>
-               <p class="subtitle">YOUR ACADEMIC PLANNER</p>
+            <div class="welcome-text">
 
-               <h2>Make Today Count.</h2>
+                <p class="subtitle">YOUR ACADEMIC PLANNER</p>
 
-               <p>
-                   Organize your tasks, manage your deadlines,
-                   and achieve your academic goals.
-               </p>
+                <h2>Make Today Count.</h2>
 
-               <p id="taskToday"></p>
-           </div>
+                <p>
+                    Organize your tasks, manage your deadlines,
+                    and achieve your academic goals.
+                </p>
 
-           <div class="welcome-icon">📝</div>
+                <p id="taskToday"></p>
 
-       </section>
+            </div>
 
+            <div class="welcome-icon">📝</div>
 
-       <!-- TASK STATISTICS -->
-       <section class="task-summary">
+        </section>
 
-           <div class="task-stat">
-               <span>📋</span>
-               <h3>Total Tasks</h3>
-               <p id="taskTotal">0</p>
-           </div>
 
-           <div class="task-stat">
-               <span>⏳</span>
-               <h3>Pending</h3>
-               <p id="taskPending">0</p>
-           </div>
+        <!-- TASK STATISTICS -->
+        <section class="task-summary">
 
-           <div class="task-stat">
-               <span>✅</span>
-               <h3>Completed</h3>
-               <p id="taskCompleted">0</p>
-           </div>
+            <div class="task-stat">
+                <span>📋</span>
+                <h3>Total Tasks</h3>
+                <p id="taskTotal">0</p>
+            </div>
 
-           <div class="task-stat">
-               <span>📅</span>
-               <h3>Overdue</h3>
-               <p id="taskOverdue">0</p>
-           </div>
+            <div class="task-stat">
+                <span>⏳</span>
+                <h3>Pending</h3>
+                <p id="taskPending">0</p>
+            </div>
 
-       </section>
+            <div class="task-stat">
+                <span>✅</span>
+                <h3>Completed</h3>
+                <p id="taskCompleted">0</p>
+            </div>
 
+            <div class="task-stat">
+                <span>📅</span>
+                <h3>Overdue</h3>
+                <p id="taskOverdue">0</p>
+            </div>
 
-       <!-- PRODUCTIVITY PROGRESS -->
-       <section class="task-progress">
+        </section>
 
-           <div class="task-progress-circle" id="taskProgressCircle">
-               <span id="taskPercentage">0%</span>
-           </div>
 
-           <div>
-               <p class="subtitle">YOUR PROGRESS</p>
-               <h2>Your Productivity</h2>
+        <!-- PRODUCTIVITY PROGRESS -->
+        <section class="task-progress">
 
-               <p id="taskProgressText">
-                   Complete your first task to get started!
-               </p>
-           </div>
+            <div class="task-progress-circle" id="taskProgressCircle">
 
-       </section>
+                <span id="taskPercentage">0%</span>
 
+            </div>
 
-       <!-- TASK WORKSPACE -->
-       <div class="task-workspace">
+            <div>
 
-           <!-- CREATE TASK -->
-           <section class="task-panel">
+                <p class="subtitle">YOUR PROGRESS</p>
 
-               <p class="subtitle">STAY ORGANIZED</p>
+                <h2>Your Productivity</h2>
 
-               <h2 id="taskFormTitle">Create a New Task</h2>
+                <p id="taskProgressText">
+                    Complete your first task to get started!
+                </p>
 
-               <p>One small step closer to your goals.</p>
+            </div>
 
-               <form id="taskForm">
+        </section>
 
-                   <label for="taskName">Task Name</label>
 
-                   <input
-                       type="text"
-                       id="taskName"
-                       placeholder="e.g. Website Project"
-                       maxlength="100"
-                       required>
+        <!-- TASK WORKSPACE -->
+        <div class="task-workspace">
 
 
-                   <label for="taskCourse">Course Name</label>
+            <!-- CREATE TASK PANEL -->
+            <section class="task-panel">
 
-                   <input
-                       type="text"
-                       id="taskCourse"
-                       placeholder="e.g. Web Programming"
-                       maxlength="100"
-                       required>
+                <p class="subtitle">STAY ORGANIZED</p>
 
+                <h2 id="taskFormTitle">Create a New Task</h2>
 
-                   <div class="task-form-row">
+                <p>One small step closer to your goals.</p>
 
-                       <div>
-                           <label for="taskDeadline">Deadline</label>
 
-                           <input
-                               type="date"
-                               id="taskDeadline"
-                               required>
-                       </div>
+                <form id="taskForm">
 
-                       <div>
-                           <label for="taskPriority">Priority</label>
+                    <label for="taskName">Task Name</label>
 
-                           <select id="taskPriority" required>
-                               <option value="">Select Priority</option>
-                               <option value="High">High</option>
-                               <option value="Medium">Medium</option>
-                               <option value="Low">Low</option>
-                           </select>
-                       </div>
+                    <input
+                        type="text"
+                        id="taskName"
+                        placeholder="e.g. Website Project"
+                        maxlength="100"
+                        required>
 
-                   </div>
 
+                    <label for="taskCourse">Course Name</label>
 
-                   <label for="taskNotes">Notes (Optional)</label>
+                    <input
+                        type="text"
+                        id="taskCourse"
+                        placeholder="e.g. Web Programming"
+                        maxlength="100"
+                        required>
 
-                   <textarea
-                       id="taskNotes"
-                       placeholder="Add any important details..."
-                       maxlength="500"
-                       rows="4"></textarea>
 
+                    <div class="task-form-row">
 
-                   <button type="submit" id="taskSubmit">
-                       + Add Task
-                   </button>
+                        <div>
 
-                   <button
-                       type="button"
-                       id="taskCancel"
-                       hidden>
-                       Cancel Editing
-                   </button>
+                            <label for="taskDeadline">Deadline</label>
 
-               </form>
+                            <input
+                                type="date"
+                                id="taskDeadline"
+                                required>
 
-           </section>
+                        </div>
 
+                        <div>
 
-           <!-- MY TASKS -->
-           <section class="task-panel">
+                            <label for="taskPriority">Priority</label>
 
-               <p class="subtitle">YOUR TO-DO LIST</p>
+                            <select id="taskPriority" required>
 
-               <h2>My Tasks</h2>
+                                <option value="">Select Priority</option>
+                                <option value="High">High</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Low">Low</option>
 
-               <p>Stay focused and take control of your deadlines.</p>
+                            </select>
 
+                        </div>
 
-               <!-- SEARCH AND FILTER -->
-               <div class="task-controls">
+                    </div>
 
-                   <input
-                       type="search"
-                       id="taskSearch"
-                       placeholder="Search your tasks..."
-                       aria-label="Search tasks">
 
-                   <select id="taskFilter" aria-label="Filter tasks">
-                       <option value="all">All Tasks</option>
-                       <option value="pending">Pending</option>
-                       <option value="completed">Completed</option>
-                       <option value="overdue">Overdue</option>
-                   </select>
+                    <label for="taskNotes">Notes (Optional)</label>
 
-                   <select id="taskSort" aria-label="Sort tasks">
-                       <option value="deadline">Sort by Deadline</option>
-                       <option value="priority">Sort by Priority</option>
-                       <option value="newest">Recently Added</option>
-                   </select>
+                    <textarea
+                        id="taskNotes"
+                        placeholder="Add any important details..."
+                        maxlength="500"
+                        rows="4"></textarea>
 
-               </div>
 
+                    <button type="submit" id="taskSubmit">
+                        + Add Task
+                    </button>
 
-               <!-- PENDING TASKS -->
-               <section id="taskPendingSection">
+                    <button
+                        type="button"
+                        id="taskCancel"
+                        hidden>
 
-                   <h3>⏳ Pending Tasks</h3>
+                        Cancel Editing
 
-                   <div id="pendingTaskList"></div>
+                    </button>
 
-               </section>
+                </form>
 
+            </section>
 
-               <!-- COMPLETED TASKS -->
-               <section id="taskCompletedSection">
 
-                   <h3>✅ Completed Tasks</h3>
+            <!-- MY TASKS PANEL -->
+            <section class="task-panel">
 
-                   <div id="completedTaskList"></div>
+                <p class="subtitle">YOUR TO-DO LIST</p>
 
-               </section>
+                <h2>My Tasks</h2>
 
-           </section>
+                <p>Stay focused and take control of your deadlines.</p>
 
-       </div>
 
+                <!-- SEARCH AND FILTER -->
+                <div class="task-controls">
 
-       <!-- STATUS MESSAGE -->
-       <div id="taskMessage" role="status"></div>
+                    <input
+                        type="search"
+                        id="taskSearch"
+                        placeholder="Search your tasks..."
+                        aria-label="Search tasks">
 
-   </main>
 
+                    <select id="taskFilter" aria-label="Filter tasks">
 
-   <!-- FOOTER -->
-   <footer class="footer">
-       <p>Small progress is still progress. Keep going!</p>
-       <p>©️ 2026 UniMate. Made for students, by students.</p>
-   </footer>
+                        <option value="all">All Tasks</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                        <option value="overdue">Overdue</option>
 
+                    </select>
 
-   <!-- TASK JAVASCRIPT -->
-   <script src="js/tasks.js"></script>
+
+                    <select id="taskSort" aria-label="Sort tasks">
+
+                        <option value="deadline">Sort by Deadline</option>
+                        <option value="priority">Sort by Priority</option>
+                        <option value="newest">Recently Added</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- PENDING TASKS -->
+                <section id="taskPendingSection">
+
+                    <h3>⏳ Pending Tasks</h3>
+
+                    <div id="pendingTaskList"></div>
+
+                </section>
+
+
+                <!-- COMPLETED TASKS -->
+                <section id="taskCompletedSection">
+
+                    <h3>✅ Completed Tasks</h3>
+
+                    <div id="completedTaskList"></div>
+
+                </section>
+
+            </section>
+
+        </div>
+
+
+        <!-- STATUS MESSAGE -->
+        <div id="taskMessage" role="status"></div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>Small progress is still progress. Keep going!</p>
+
+        <p>© 2026 UniMate. Made for students, by students.</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/tasks.js"></script>
 
 </body>
 </html>
