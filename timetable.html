@@ -1,20 +1,13 @@
 
-<!--
-   Name: Sara Alyassi
-   Student ID: U23100998
--->
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Weekly Timetable | UniLife</title>
+    <title>Weekly Timetable | UniMate</title>
 
-    <!-- Connect CSS -->
-    <link rel="stylesheet" href="/Unimate/timetable.css?v=2">
+    <link rel="stylesheet" href="css/timetable.css">
 </head>
 
 <body>
@@ -22,14 +15,19 @@
     <!-- HEADER -->
     <header class="header">
 
-        <div class="logo">UniLife</div>
+        <div class="logo">
+            UniMate.
+            <p style="font-size: 13px; margin-top: 5px;">
+                Your university companion
+            </p>
+        </div>
 
         <nav>
-            <a href="index.html">Dashboard</a>
+            <a href="index.html">Home</a>
             <a href="timetable.html" class="active">Timetable</a>
             <a href="tasks.html">Tasks</a>
             <a href="study-groups.html">Study Groups</a>
-            <a href="grades.html">Grades</a>
+            <a href="grades.html">Grade Tracker</a>
         </nav>
 
     </header>
@@ -41,9 +39,17 @@
         <!-- PAGE HEADING -->
         <section class="page-heading">
 
-            <h1>Weekly Timetable</h1>
+            <div>
+                <h1>Weekly Timetable</h1>
 
-            <p>Organize your weekly classes in one place.</p>
+                <p>
+                    Organize your weekly classes in one place.
+                </p>
+            </div>
+
+            <div style="font-size: 45px;">
+                📅
+            </div>
 
         </section>
 
@@ -63,7 +69,7 @@
                         <input
                             type="text"
                             id="course"
-                            placeholder="e.g. Biology"
+                            placeholder="e.g. Web Programming"
                             required
                         >
                     </div>
@@ -73,14 +79,12 @@
                         <label for="day">Day</label>
 
                         <select id="day" required>
-
                             <option value="">Select Day</option>
-                            <option>Monday</option>
-                            <option>Tuesday</option>
-                            <option>Wednesday</option>
-                            <option>Thursday</option>
-                            <option>Friday</option>
-
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
                         </select>
                     </div>
 
@@ -120,7 +124,6 @@
                 </div>
 
 
-                <!-- FORM BUTTONS -->
                 <div class="form-buttons">
 
                     <button type="submit" id="submitBtn">
@@ -139,7 +142,7 @@
                 </div>
 
 
-                <p id="message"></p>
+                <p id="message" aria-live="polite"></p>
 
             </form>
 
@@ -153,56 +156,44 @@
 
             <div class="timetable">
 
-
-                <!-- MONDAY -->
                 <div class="day-column">
-
                     <h3>Monday</h3>
-
-                    <div class="class-list" id="Monday"></div>
-
+                    <div class="class-list" id="Monday">
+                        <p class="empty">No classes yet</p>
+                    </div>
                 </div>
 
 
-                <!-- TUESDAY -->
                 <div class="day-column">
-
                     <h3>Tuesday</h3>
-
-                    <div class="class-list" id="Tuesday"></div>
-
+                    <div class="class-list" id="Tuesday">
+                        <p class="empty">No classes yet</p>
+                    </div>
                 </div>
 
 
-                <!-- WEDNESDAY -->
                 <div class="day-column">
-
                     <h3>Wednesday</h3>
-
-                    <div class="class-list" id="Wednesday"></div>
-
+                    <div class="class-list" id="Wednesday">
+                        <p class="empty">No classes yet</p>
+                    </div>
                 </div>
 
 
-                <!-- THURSDAY -->
                 <div class="day-column">
-
                     <h3>Thursday</h3>
-
-                    <div class="class-list" id="Thursday"></div>
-
+                    <div class="class-list" id="Thursday">
+                        <p class="empty">No classes yet</p>
+                    </div>
                 </div>
 
 
-                <!-- FRIDAY -->
                 <div class="day-column">
-
                     <h3>Friday</h3>
-
-                    <div class="class-list" id="Friday"></div>
-
+                    <div class="class-list" id="Friday">
+                        <p class="empty">No classes yet</p>
+                    </div>
                 </div>
-
 
             </div>
 
@@ -211,9 +202,21 @@
     </main>
 
 
+    <!-- FOOTER -->
+    <footer style="
+        background-color: #0b1d50;
+        color: white;
+        text-align: center;
+        padding: 20px;
+        margin-top: 40px;
+        font-size: 13px;
+    ">
+        © 2026 UniMate. Made for students, by students.
+    </footer>
+
+
     <!-- JAVASCRIPT -->
-    <script src="/Unimate/timetable.js"></script>
+    <script src="js/timetable.js"></script>
 
 </body>
-
 </html>
