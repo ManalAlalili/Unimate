@@ -8,12 +8,16 @@
 
     <title>UniMate | Student Dashboard</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <!-- HEADER AND NAVIGATION -->
+    <!-- HEADER -->
     <header class="header">
 
         <div class="logo">
@@ -32,159 +36,114 @@
     </header>
 
 
+    <!-- MAIN DASHBOARD -->
     <main class="dashboard">
 
-        <!-- WELCOME SECTION -->
+        <!-- WELCOME -->
         <section class="welcome">
 
-            <div>
+            <div class="welcome-text">
                 <p class="subtitle">YOUR STUDENT SPACE</p>
 
-                <h2 id="welcome-message">
-                    Welcome to UniMate!
-                </h2>
+                <h2 id="welcome-message">Welcome to UniMate!</h2>
 
                 <p>
                     Stay organized, keep track of your studies,
                     and make university life easier.
                 </p>
 
-                <p id="current-date"></p>
+                <p id="current-date" class="current-date"></p>
             </div>
 
-            <div class="welcome-icon">
-                🎓
-            </div>
+            <div class="welcome-icon">🎓</div>
 
         </section>
 
 
-        <!-- STUDENT STATS -->
+        <!-- STUDENT STATISTICS -->
         <section class="student-stats">
 
             <div class="stat-card">
                 <span class="stat-icon">⭐</span>
-
-                <h3>
-                    <span id="points">250</span> XP
-                </h3>
-
+                <h3><span id="points">250</span> XP</h3>
                 <p>Total Points</p>
             </div>
 
-
             <div class="stat-card">
                 <span class="stat-icon">🔥</span>
-
-                <h3>
-                    <span id="streak">5</span> Days
-                </h3>
-
+                <h3><span id="streak">5</span> Days</h3>
                 <p>Study Streak</p>
             </div>
 
-
             <div class="stat-card">
                 <span class="stat-icon">🏆</span>
-
-                <h3>
-                    <span id="badge-count">3</span> Badges
-                </h3>
-
+                <h3><span id="badge-count">3</span> Badges</h3>
                 <p>Achievements Unlocked</p>
             </div>
 
         </section>
 
 
-        <!-- MAIN FEATURE CARDS -->
+        <!-- DASHBOARD FEATURES -->
         <section class="overview">
 
-            <div class="card">
+            <a href="timetable.html" class="card">
                 <span class="card-icon">📚</span>
-
                 <h3>My Courses</h3>
+                <p>Keep track of your university courses.</p>
+                <span class="card-link">View timetable →</span>
+            </a>
 
-                <p>
-                    Keep track of your university courses.
-                </p>
-
-                <a href="timetable.html">
-                    View timetable →
-                </a>
-            </div>
-
-
-            <div class="card">
+            <a href="tasks.html" class="card">
                 <span class="card-icon">📝</span>
-
                 <h3>My Tasks</h3>
+                <p>Stay on top of assignments and deadlines.</p>
+                <span class="card-link">View tasks →</span>
+            </a>
 
-                <p>
-                    Stay on top of assignments and deadlines.
-                </p>
-
-                <a href="tasks.html">
-                    View tasks →
-                </a>
-            </div>
-
-
-            <div class="card">
+            <a href="study-groups.html" class="card">
                 <span class="card-icon">👥</span>
-
                 <h3>Study Groups</h3>
+                <p>Connect and study with other students.</p>
+                <span class="card-link">Explore groups →</span>
+            </a>
 
-                <p>
-                    Connect and study with other students.
-                </p>
-
-                <a href="study-groups.html">
-                    Explore groups →
-                </a>
-            </div>
-
-
-            <div class="card">
+            <a href="grades.html" class="card">
                 <span class="card-icon">📊</span>
-
                 <h3>My Grades</h3>
-
-                <p>
-                    Monitor your academic progress.
-                </p>
-
-                <a href="grades.html">
-                    View grades →
-                </a>
-            </div>
+                <p>Monitor your academic progress.</p>
+                <span class="card-link">View grades →</span>
+            </a>
 
         </section>
 
 
-        <!-- WEEKLY STUDY PROGRESS -->
+        <!-- WEEKLY PROGRESS -->
         <section class="progress-section">
 
-            <h2>📈 My Weekly Progress</h2>
-
-            <p>
-                Keep working towards your study goals!
-            </p>
-
-            <div class="progress-info">
-                <span>Weekly Goal</span>
+            <div class="section-heading">
+                <div>
+                    <p class="subtitle">YOUR PERFORMANCE</p>
+                    <h2>📈 My Weekly Progress</h2>
+                    <p>Keep working towards your study goals!</p>
+                </div>
 
                 <strong id="progress-text">60%</strong>
             </div>
 
+            <div class="progress-info">
+                <span>Weekly Goal</span>
+                <span>100%</span>
+            </div>
+
             <div
                 class="progress-bar"
+                id="progress-container"
                 role="progressbar"
                 aria-label="Weekly study progress"
                 aria-valuemin="0"
                 aria-valuemax="100"
-                aria-valuenow="60"
-                id="progress-container">
+                aria-valuenow="60">
 
                 <div
                     class="progress-fill"
@@ -196,29 +155,19 @@
         </section>
 
 
-        <!-- UPCOMING CLASSES AND DEADLINES -->
+        <!-- UPCOMING INFORMATION -->
         <section class="dashboard-content">
 
             <div class="content-card">
 
                 <h2>📅 Upcoming Classes</h2>
 
-                <p>
-                    Keep your weekly schedule organized.
-                </p>
+                <p>Keep your weekly schedule organized.</p>
 
                 <div class="empty-state">
-
                     <span>📖</span>
-
-                    <p>
-                        Your classes will appear here.
-                    </p>
-
-                    <a href="timetable.html">
-                        Go to timetable
-                    </a>
-
+                    <p>Your classes will appear here.</p>
+                    <a href="timetable.html">Go to timetable →</a>
                 </div>
 
             </div>
@@ -228,22 +177,12 @@
 
                 <h2>⏰ Upcoming Deadlines</h2>
 
-                <p>
-                    Never miss an important submission.
-                </p>
+                <p>Never miss an important submission.</p>
 
                 <div class="empty-state">
-
                     <span>✨</span>
-
-                    <p>
-                        Your upcoming tasks will appear here.
-                    </p>
-
-                    <a href="tasks.html">
-                        Manage your tasks
-                    </a>
-
+                    <p>Your upcoming tasks will appear here.</p>
+                    <a href="tasks.html">Manage your tasks →</a>
                 </div>
 
             </div>
@@ -251,47 +190,32 @@
         </section>
 
 
-        <!-- ACHIEVEMENT BADGES -->
+        <!-- ACHIEVEMENTS -->
         <section class="achievements">
 
+            <p class="subtitle">YOUR MILESTONES</p>
             <h2>🏅 My Achievements</h2>
 
-            <p>
-                Celebrate your progress and unlock new badges!
-            </p>
+            <p>Celebrate your progress and unlock new badges!</p>
 
             <div class="badge-list">
 
                 <div class="achievement-badge">
                     <span>📚</span>
-
                     <h3>Bookworm</h3>
-
-                    <p>
-                        Started your study journey
-                    </p>
+                    <p>Started your study journey</p>
                 </div>
-
 
                 <div class="achievement-badge">
                     <span>🔥</span>
-
                     <h3>Consistency Star</h3>
-
-                    <p>
-                        Maintained a study streak
-                    </p>
+                    <p>Maintained a study streak</p>
                 </div>
-
 
                 <div class="achievement-badge">
                     <span>⭐</span>
-
                     <h3>First Steps</h3>
-
-                    <p>
-                        Earned your first points
-                    </p>
+                    <p>Earned your first points</p>
                 </div>
 
             </div>
@@ -299,42 +223,33 @@
         </section>
 
 
-        <!-- MOTIVATION SECTION -->
+        <!-- MOTIVATION -->
         <section class="motivation">
 
             <div>
+                <p class="subtitle">A LITTLE MOTIVATION</p>
 
-                <p class="subtitle">
-                    A LITTLE MOTIVATION
-                </p>
-
-                <h2>
-                    Small steps lead to big achievements!
-                </h2>
+                <h2>Small steps lead to big achievements!</h2>
 
                 <p>
                     Keep showing up, stay consistent,
                     and celebrate your progress.
                 </p>
 
-                <button
-                    id="quote-button"
-                    class="quote-button"
-                    type="button">
-
-                    Inspire Me ✨
-
-                </button>
-
                 <p id="quote-text">
                     Believe in yourself and keep going!
                 </p>
 
+                <button
+                    id="quote-button"
+                    class="quote-button"
+                    type="button">
+                    Inspire Me ✨
+                </button>
+
             </div>
 
-            <div class="motivation-icon">
-                ⭐
-            </div>
+            <div class="motivation-icon">⭐</div>
 
         </section>
 
@@ -343,17 +258,12 @@
 
     <!-- FOOTER -->
     <footer class="footer">
-
-        <p>
-            © 2026 UniMate. Made for students, by students.
-        </p>
-
+        <p>© 2026 UniMate. Made for students, by students.</p>
     </footer>
 
 
-    <!-- HOMEPAGE JAVASCRIPT -->
+    <!-- JAVASCRIPT -->
     <script src="js/dashboard.js"></script>
 
 </body>
-
 </html>
