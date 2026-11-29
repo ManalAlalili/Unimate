@@ -1,8 +1,10 @@
+
 /*
     Name: Sara Alyassi
     Student ID: U23100998
 */
 
+/* GENERAL */
 * {
     margin: 0;
     padding: 0;
@@ -11,115 +13,144 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f5f3ff;
+    background-color: #faf8f5;
     color: #333;
 }
 
+/* HEADER */
 .header {
-    background-color: #6c63a8;
-    color: white;
-    text-align: center;
-    padding: 25px;
+    background-color: white;
+    color: #0b1d50;
+    padding: 25px 9%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-bottom: 1px solid #eee;
 }
 
 .logo {
-    font-size: 26px;
+    font-size: 30px;
     font-weight: bold;
-    margin-bottom: 15px;
+    color: #0b1d50;
 }
 
 .header nav {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 25px;
 }
 
 .header nav a {
-    color: white;
+    color: #0b1d50;
     text-decoration: none;
     font-size: 15px;
+    font-weight: bold;
 }
 
 .header nav a:hover,
 .header nav a.active {
-    text-decoration: underline;
-    font-weight: bold;
+    color: #625cf0;
 }
 
+/* MAIN CONTAINER */
 .container {
-    width: 95%;
-    max-width: 1400px;
-    margin: 30px auto;
+    width: 90%;
+    max-width: 1100px;
+    margin: 45px auto;
 }
 
+/* PAGE HEADING */
 .page-heading {
-    margin-bottom: 25px;
+    background: linear-gradient(120deg, #0b1d50, #7774ed);
+    color: white;
+    padding: 45px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
 }
 
 .page-heading h1 {
-    color: #514a87;
-    margin-bottom: 10px;
+    color: white;
+    font-size: 30px;
+    margin-bottom: 12px;
 }
 
 .page-heading p {
-    color: #666;
+    color: #f0efff;
+    font-size: 16px;
 }
 
+/* FORM SECTION */
 .form-section {
     background-color: white;
-    padding: 25px;
-    border-radius: 12px;
+    padding: 30px;
+    border-radius: 14px;
     margin-bottom: 30px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
 }
 
 h2 {
-    color: #514a87;
-    margin-bottom: 20px;
+    color: #0b1d50;
+    margin-bottom: 22px;
 }
 
 .form-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 22px;
 }
 
 .form-grid div {
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 8px;
 }
 
 label {
     font-weight: bold;
-}
-
-input, select {
-    width: 100%;
-    padding: 11px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+    color: #26345d;
     font-size: 14px;
 }
 
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 14px;
+    background-color: white;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #6964ed;
+    box-shadow: 0 0 0 2px rgba(105,100,237,0.12);
+}
+
+/* BUTTONS */
 .form-buttons {
     display: flex;
     gap: 10px;
-    margin-top: 15px;
+    margin-top: 20px;
 }
 
 button {
-    background-color: #6c63a8;
+    background-color: #625cf0;
     color: white;
     border: none;
-    padding: 11px 20px;
-    border-radius: 6px;
+    padding: 12px 22px;
+    border-radius: 7px;
     cursor: pointer;
+    font-weight: bold;
 }
 
 button:hover {
-    background-color: #514a87;
+    background-color: #4943d5;
 }
 
 .cancel-btn {
@@ -127,71 +158,79 @@ button:hover {
 }
 
 #message {
-    margin-top: 12px;
+    margin-top: 15px;
     font-weight: bold;
 }
 
+/* WEEKLY SCHEDULE */
 .schedule-section {
     background-color: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
 }
 
 .timetable {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
 }
 
 .day-column {
-    background-color: #f5f3ff;
+    background-color: #f5f5ff;
     padding: 12px;
     border-radius: 10px;
-    min-height: 220px;
+    min-height: 230px;
+    min-width: 0;
 }
 
 .day-column h3 {
     text-align: center;
-    color: #514a87;
-    padding: 12px 5px;
-    border-bottom: 2px solid #d8d2f2;
+    color: #0b1d50;
+    padding: 13px 5px;
+    border-bottom: 2px solid #dcdafa;
     margin-bottom: 12px;
+    font-size: 15px;
 }
 
+/* CLASS CARDS */
 .class-card {
     background-color: white;
-    border-left: 4px solid #8b80d6;
-    padding: 12px;
+    border-left: 4px solid #7774ed;
+    padding: 13px;
     margin-bottom: 12px;
-    border-radius: 7px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+    border-radius: 8px;
+    box-shadow: 0 2px 7px rgba(0,0,0,0.06);
+    overflow-wrap: anywhere;
 }
 
 .class-card h4 {
-    color: #514a87;
-    margin-bottom: 8px;
+    color: #0b1d50;
+    margin-bottom: 9px;
 }
 
 .class-card p {
     font-size: 13px;
-    margin-bottom: 6px;
+    margin-bottom: 7px;
 }
 
 .card-buttons {
     display: flex;
-    gap: 5px;
+    gap: 6px;
     flex-wrap: wrap;
 }
 
 .edit-btn {
     background-color: #4299a8;
     margin-top: 8px;
+    padding: 8px 12px;
 }
 
 .delete-btn {
     background-color: #dc6262;
     margin-top: 8px;
+    padding: 8px 12px;
 }
 
 .empty {
@@ -201,56 +240,48 @@ button:hover {
     padding: 15px 0;
 }
 
+/* TABLET */
 @media (max-width: 900px) {
     .timetable {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .header {
+        padding: 22px 5%;
     }
 }
 
+/* MOBILE */
 @media (max-width: 550px) {
     .timetable,
     .form-grid {
         grid-template-columns: 1fr;
     }
 
+    .header {
+        flex-direction: column;
+        text-align: center;
+    }
+
     .header nav {
-        gap: 12px;
+        gap: 14px;
+    }
+
+    .container {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .page-heading {
+        padding: 28px;
+    }
+
+    .page-heading h1 {
+        font-size: 24px;
     }
 
     .form-section,
     .schedule-section {
-        padding: 18px;
-    }
-}
-
-/* ===== Layout fixes: keep the timetable page styled and centered ===== */
-.container {
-    width: min(95%, 1400px);
-    margin: 30px auto;
-}
-
-.schedule-section,
-.form-section {
-    width: 100%;
-}
-
-.timetable {
-    width: 100%;
-    align-items: stretch;
-}
-
-.day-column {
-    min-width: 0;
-}
-
-@media (max-width: 900px) {
-    .timetable {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 550px) {
-    .timetable {
-        grid-template-columns: minmax(0, 1fr);
+        padding: 20px;
     }
 }
