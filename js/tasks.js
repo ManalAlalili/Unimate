@@ -1,279 +1,250 @@
-document.addEventListener("DOMContentLoaded", () => {
 
-  const $ = id => document.getElementById(id);
-  const form = $("taskForm");
+const taskForm = document.getElementById("taskForm");
+const taskName = document.getElementById("taskName");
+const taskCourse = document.getElementById("taskCourse");
+const taskDeadline = document.getElementById("taskDeadline");
+const taskPriority = document.getElementById("taskPriority");
+const taskNotes = document.getElementById("taskNotes");
+const taskCancel = document.getElementById("taskCancel");
+const taskSubmit = document.getElementById("taskSubmit");
 
-  let tasks = readTasks();
-  let editingId = null;
+let tasks = [];
+let editingTaskId = null;
 
-  function readTasks() {
-    try {
-      return JSON.parse(localStorage.getItem("unimateTasks")) || [];
-    } catch {
-      return [];
-    }
-  }
+try {
+    tasks = JSON.parse(localStorage.getItem("unimateTasks") || "[]");
+    if (!Array.isArray(tasks)) tasks = [];
+} catch {
+    tasks = [];
+}
 
-  function saveTasks() {
-    localStorage.setItem(
-      "unimateTasks",
-      JSON.stringify(tasks)
-    );
+const today = new Date();
+const todayString = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0")
+].join("-");
 
-    renderTasks();
-  }
-
-  function today() {
-    const date = new Date();
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
-
-    return `${year}-${month}-${day}`;
-  }
-
-  function isOverdue(task) {
-    return !task.completed && task.deadline < today();
-  }
-
-  function renderTasks() {
-
-    const completed = tasks.filter(task => task.completed).length;
-    const pending = tasks.length - completed;
-    const overdue = tasks.filter(isOverdue).length;
-
-    $("taskTotal").textContent = tasks.length;
-    $("taskPending").textContent = pending;
-    $("taskCompleted").textContent = completed;
-    $("taskOverdue").textContent = overdue;
-
-    const percentage = tasks.length
-      ? Math.round((completed / tasks.length) * 100)
-      : 0;
-
-    $("taskPercentage").textContent = percentage + "%";
-
-    $("taskProgressCircle").style.background =
-      `conic-gradient(var(--purple) ${percentage * 3.6}deg, #ece9f4 0deg)`;
-
-    $("taskProgressText").textContent = tasks.length
-      ? `${completed} of ${tasks.length} tasks completed.`
-      : "Complete your first task to get started!";
-
-    $("taskToday").textContent =
-      new Date().toLocaleDateString(undefined, {
+document.getElementById("taskToday").textContent =
+    "📅 " + today.toLocaleDateString("en-US", {
         weekday: "long",
         year: "numeric",
         month: "long",
         day: "numeric"
-      });
-
-    let filtered = tasks.filter(task => {
-
-      const searchText =
-        `${task.name} ${task.course} ${task.notes}`.toLowerCase();
-
-      return searchText.includes(
-        $("taskSearch").value.toLowerCase()
-      );
     });
 
-    const filter = $("taskFilter").value;
+function saveTasks() {
+    localStorage.setItem("unimateTasks", JSON.stringify(tasks));
+}
 
-    if (filter === "pending") {
-      filtered = filtered.filter(task => !task.completed);
-    }
+function isOverdue(task) {
+    return !task.completed && task.deadline < todayString;
+}
 
-    if (filter === "completed") {
-      filtered = filtered.filter(task => task.completed);
-    }
+function updateStatistics() {
+    const completed = tasks.filter(t => t.completed).length;
+    const pending = tasks.length - completed;
+    const overdue = tasks.filter(isOverdue).length;
+    const percentage = tasks.length ?
+        Math.round(completed / tasks.length * 100) : 0;
 
-    if (filter === "overdue") {
-      filtered = filtered.filter(isOverdue);
-    }
+    document.getElementById("taskTotal").textContent = tasks.length;
+    document.getElementById("taskPending").textContent = pending;
+    document.getElementById("taskCompleted").textContent = completed;
+    document.getElementById("taskOverdue").textContent = overdue;
 
-    const sort = $("taskSort").value;
+    document.getElementById("taskPercentage").textContent = percentage + "%";
 
-    if (sort === "deadline") {
-      filtered.sort((a, b) =>
-        a.deadline.localeCompare(b.deadline)
-      );
-    }
+    document.getElementById("taskProgressCircle").style.background =
+        `conic-gradient(#625cf0 ${percentage}%, #e8e7fa ${percentage}%)`;
 
-    if (sort === "newest") {
-      filtered.sort((a, b) => b.created - a.created);
-    }
+    document.getElementById("taskProgressText").textContent =
+        tasks.length ?
+        `${completed} out of ${tasks.length} tasks completed. Keep going! 🎉` :
+        "Complete your first task to get started!";
+}
 
-    if (sort === "priority") {
-      const rank = {
-        High: 0,
-        Medium: 1,
-        Low: 2
-      };
+function showMessage(text) {
+    document.getElementById("taskMessage").textContent = text;
+}
 
-      filtered.sort((a, b) =>
-        rank[a.priority] - rank[b.priority]
-      );
-    }
-
-    const pendingList = $("pendingTaskList");
-    const completedList = $("completedTaskList");
-
-    pendingList.replaceChildren();
-    completedList.replaceChildren();
-
-    filtered.forEach(task => {
-
-      const card = document.createElement("article");
-      card.className = "task-item";
-
-      if (task.completed) {
-        card.classList.add("done");
-      }
-
-      const info = document.createElement("div");
-
-      const title = document.createElement("h4");
-      title.textContent = task.name;
-
-      const meta = document.createElement("p");
-
-      meta.textContent =
-        `${task.course} · Due ${task.deadline} · ${task.priority} priority` +
-        (isOverdue(task) ? " · OVERDUE" : "");
-
-      const notes = document.createElement("p");
-      notes.textContent = task.notes || "";
-
-      info.append(title, meta, notes);
-
-      const actions = document.createElement("div");
-      actions.className = "item-actions";
-
-      const toggleButton = document.createElement("button");
-
-      toggleButton.textContent =
-        task.completed ? "Undo" : "Complete";
-
-      toggleButton.onclick = () => {
-        task.completed = !task.completed;
-        saveTasks();
-      };
-
-      const editButton = document.createElement("button");
-      editButton.textContent = "Edit";
-      editButton.onclick = () => startEdit(task.id);
-
-      const deleteButton = document.createElement("button");
-      deleteButton.textContent = "Delete";
-      deleteButton.className = "danger";
-
-      deleteButton.onclick = () => {
-        if (confirm("Delete this task?")) {
-          tasks = tasks.filter(item => item.id !== task.id);
-          saveTasks();
-        }
-      };
-
-      actions.append(
-        toggleButton,
-        editButton,
-        deleteButton
-      );
-
-      card.append(info, actions);
-
-      if (task.completed) {
-        completedList.append(card);
-      } else {
-        pendingList.append(card);
-      }
-
-    });
-
-    if (!pendingList.children.length) {
-      pendingList.innerHTML =
-        '<p class="muted">No pending tasks.</p>';
-    }
-
-    if (!completedList.children.length) {
-      completedList.innerHTML =
-        '<p class="muted">No completed tasks.</p>';
-    }
-  }
-
-  function resetForm() {
-    form.reset();
-    editingId = null;
-
-    $("taskFormTitle").textContent = "Create a New Task";
-    $("taskSubmit").textContent = "+ Add Task";
-    $("taskCancel").hidden = true;
-  }
-
-  function startEdit(id) {
-
-    const task = tasks.find(item => item.id === id);
-
-    if (!task) return;
-
-    editingId = id;
-
-    $("taskName").value = task.name;
-    $("taskCourse").value = task.course;
-    $("taskDeadline").value = task.deadline;
-    $("taskPriority").value = task.priority;
-    $("taskNotes").value = task.notes;
-
-    $("taskFormTitle").textContent = "Edit Task";
-    $("taskSubmit").textContent = "Save Changes";
-    $("taskCancel").hidden = false;
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-  }
-
-  form.addEventListener("submit", event => {
-
+taskForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
-    const oldTask = tasks.find(item => item.id === editingId);
+    if (taskDeadline.value < todayString) {
+        showMessage("⚠️ Please choose today or a future deadline.");
+        return;
+    }
 
     const task = {
-      id: editingId || String(Date.now()),
-      name: $("taskName").value.trim(),
-      course: $("taskCourse").value.trim(),
-      deadline: $("taskDeadline").value,
-      priority: $("taskPriority").value,
-      notes: $("taskNotes").value.trim(),
-      completed: oldTask ? oldTask.completed : false,
-      created: oldTask ? oldTask.created : Date.now()
+        id: editingTaskId || Date.now(),
+        name: taskName.value.trim(),
+        course: taskCourse.value.trim(),
+        deadline: taskDeadline.value,
+        priority: taskPriority.value,
+        notes: taskNotes.value.trim(),
+        completed: editingTaskId ?
+            tasks.find(t => t.id === editingTaskId).completed : false
     };
 
-    if (editingId) {
-      tasks = tasks.map(item =>
-        item.id === editingId ? task : item
-      );
+    if (editingTaskId) {
+        const index = tasks.findIndex(t => t.id === editingTaskId);
+        tasks[index] = task;
+        showMessage("✅ Task updated successfully!");
     } else {
-      tasks.push(task);
+        tasks.push(task);
+        showMessage("🎉 Task added successfully!");
     }
 
     saveTasks();
-    resetForm();
+    taskForm.reset();
+    editingTaskId = null;
+    taskSubmit.textContent = "➕ Add Task";
+    taskCancel.hidden = true;
+    document.getElementById("taskFormTitle").textContent = "➕ Create a New Task";
 
-    $("taskMessage").textContent =
-      "Task saved successfully.";
-  });
+    displayTasks();
+});
 
-  $("taskCancel").addEventListener("click", resetForm);
+function editTask(id) {
+    const task = tasks.find(t => t.id === id);
+    if (!task) return;
 
-  ["taskSearch", "taskFilter", "taskSort"].forEach(id => {
-    $(id).addEventListener("input", renderTasks);
-    $(id).addEventListener("change", renderTasks);
-  });
+    editingTaskId = id;
+    taskName.value = task.name;
+    taskCourse.value = task.course;
+    taskDeadline.value = task.deadline;
+    taskPriority.value = task.priority;
+    taskNotes.value = task.notes;
 
-  renderTasks();
+    taskSubmit.textContent = "💾 Update Task";
+    taskCancel.hidden = false;
+    document.getElementById("taskFormTitle").textContent = "✏️ Edit Task";
 
-}); 
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function deleteTask(id) {
+    if (!confirm("Delete this task?")) return;
+
+    tasks = tasks.filter(t => t.id !== id);
+    saveTasks();
+    displayTasks();
+    showMessage("🗑️ Task deleted.");
+}
+
+function toggleTask(id) {
+    const task = tasks.find(t => t.id === id);
+    if (!task) return;
+
+    task.completed = !task.completed;
+    saveTasks();
+    displayTasks();
+
+    showMessage(task.completed ?
+        "🎉 Great job! Task completed!" :
+        "Task moved back to pending.");
+}
+
+function displayTaskCard(task) {
+    const card = document.createElement("div");
+    card.className = "task-item" + (task.completed ? " completed" : "");
+
+    const title = document.createElement("h4");
+    title.textContent = "📝 " + task.name;
+
+    const course = document.createElement("p");
+    course.textContent = "📚 " + task.course;
+
+    const deadline = document.createElement("p");
+    deadline.textContent = "📅 Deadline: " + task.deadline;
+
+    const priority = document.createElement("p");
+    priority.className = "priority-" + task.priority.toLowerCase();
+    priority.textContent = "⚡ Priority: " + task.priority;
+
+    const notes = document.createElement("p");
+    notes.textContent = task.notes ? "💬 " + task.notes : "";
+
+    const complete = document.createElement("button");
+    complete.className = "complete-task";
+    complete.textContent = task.completed ? "↩ Undo" : "✅ Complete";
+    complete.addEventListener("click", () => toggleTask(task.id));
+
+    const edit = document.createElement("button");
+    edit.textContent = "✏️ Edit";
+    edit.addEventListener("click", () => editTask(task.id));
+
+    const remove = document.createElement("button");
+    remove.className = "delete-task";
+    remove.textContent = "🗑️ Delete";
+    remove.addEventListener("click", () => deleteTask(task.id));
+
+    card.append(title, course, deadline, priority, notes, complete, edit, remove);
+    return card;
+}
+
+function displayTasks() {
+    const pendingList = document.getElementById("pendingTaskList");
+    const completedList = document.getElementById("completedTaskList");
+
+    pendingList.innerHTML = "";
+    completedList.innerHTML = "";
+
+    const search = document.getElementById("taskSearch").value.toLowerCase();
+    const filter = document.getElementById("taskFilter").value;
+    const sort = document.getElementById("taskSort").value;
+
+    let filtered = tasks.filter(t =>
+        t.name.toLowerCase().includes(search) ||
+        t.course.toLowerCase().includes(search)
+    );
+
+    if (filter === "pending") filtered = filtered.filter(t => !t.completed);
+    if (filter === "completed") filtered = filtered.filter(t => t.completed);
+    if (filter === "overdue") filtered = filtered.filter(isOverdue);
+
+    const priorityOrder = {High: 1, Medium: 2, Low: 3};
+
+    filtered.sort((a, b) => {
+        if (sort === "priority") {
+            return priorityOrder[a.priority] - priorityOrder[b.priority];
+        }
+        if (sort === "newest") return b.id - a.id;
+        return a.deadline.localeCompare(b.deadline);
+    });
+
+    filtered.forEach(task => {
+        const card = displayTaskCard(task);
+        if (task.completed) {
+            completedList.appendChild(card);
+        } else {
+            pendingList.appendChild(card);
+        }
+    });
+
+    if (!pendingList.children.length) {
+        pendingList.textContent = "No pending tasks. 🎉";
+    }
+
+    if (!completedList.children.length) {
+        completedList.textContent = "No completed tasks yet. 💪";
+    }
+
+    updateStatistics();
+}
+
+["taskSearch", "taskFilter", "taskSort"].forEach(id => {
+    document.getElementById(id).addEventListener("input", displayTasks);
+    document.getElementById(id).addEventListener("change", displayTasks);
+});
+
+taskCancel.addEventListener("click", function() {
+    taskForm.reset();
+    editingTaskId = null;
+    taskSubmit.textContent = "➕ Add Task";
+    taskCancel.hidden = true;
+    document.getElementById("taskFormTitle").textContent = "➕ Create a New Task";
+});
+
+displayTasks(); 
