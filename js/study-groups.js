@@ -57,7 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   ];
 
-  const resources = [
+  const resources = [ 
     {
       name: "MDN Web Docs",
       category: "Programming",
