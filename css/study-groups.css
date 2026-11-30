@@ -1,3 +1,4 @@
+
 .group-statistics {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -219,4 +220,4 @@
     .modal-box {
         padding: 25px;
     }
-} 
+}
