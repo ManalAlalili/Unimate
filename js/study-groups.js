@@ -1,816 +1,317 @@
+document.addEventListener("DOMContentLoaded", () => {
 
-// ==========================================
-// UNIMATE - STUDY GROUPS
-// JavaScript Functionality
-// ==========================================
-
-
-// ==========================================
-// 1. STUDY GROUPS DATA
-// ==========================================
-
-const groups = [
-
+  const groups = [
     {
-        id: 1,
-        name: "Web Development",
-        category: "Programming",
-        icon: "💻",
-        description: "Learn HTML, CSS and JavaScript with other students.",
-        leader: "Sara",
-        members: 12,
-        objectives: "Practice website development, improve coding skills and share programming knowledge.",
-        topics: ["HTML", "CSS", "JavaScript"]
+      id: 1,
+      name: "Web Programming Study Circle",
+      category: "Programming",
+      description: "Practice HTML, CSS, JavaScript and work through web development assignments.",
+      members: 18,
+      schedule: "Mondays · 4:00 PM",
+      location: "Library study room"
     },
-
     {
-        id: 2,
-        name: "Database Management",
-        category: "Database",
-        icon: "🗄️",
-        description: "Study SQL, database design and database management.",
-        leader: "Manal",
-        members: 8,
-        objectives: "Understand SQL queries, database relationships and database design.",
-        topics: ["SQL", "MySQL", "Database Design"]
+      id: 2,
+      name: "Database Systems Team",
+      category: "Database",
+      description: "Review SQL, database design, normalization and query exercises.",
+      members: 14,
+      schedule: "Tuesdays · 3:30 PM",
+      location: "Learning commons"
     },
-
     {
-        id: 3,
-        name: "Computer Networks",
-        category: "Networking",
-        icon: "🌐",
-        description: "Explore networking concepts and practice network exercises.",
-        leader: "Ahmed",
-        members: 10,
-        objectives: "Understand network protocols, IP addressing and network communication.",
-        topics: ["IP Addressing", "Protocols", "Networking"]
+      id: 3,
+      name: "Networking Revision Group",
+      category: "Networking",
+      description: "Prepare for networking quizzes with practical concepts and peer discussions.",
+      members: 12,
+      schedule: "Wednesdays · 2:00 PM",
+      location: "Lab 2"
     },
-
     {
-        id: 4,
-        name: "Multimedia Design",
-        category: "Multimedia",
-        icon: "🎨",
-        description: "Share creative ideas and improve multimedia projects.",
-        leader: "Rawda",
-        members: 9,
-        objectives: "Practice multimedia design, animation and creative projects.",
-        topics: ["Animation", "3D Design", "Multimedia"]
+      id: 4,
+      name: "Multimedia Project Group",
+      category: "Multimedia",
+      description: "Share ideas and feedback for multimedia assignments and creative projects.",
+      members: 10,
+      schedule: "Thursdays · 4:00 PM",
+      location: "Design studio"
     },
-
     {
-        id: 5,
-        name: "UI/UX Design",
-        category: "Design",
-        icon: "🖌️",
-        description: "Learn user interface and user experience design.",
-        leader: "Mooza",
-        members: 7,
-        objectives: "Improve interface design, usability and prototyping skills.",
-        topics: ["Figma", "Wireframes", "Prototyping"]
+      id: 5,
+      name: "UI/UX Design Community",
+      category: "Design",
+      description: "Explore user experience, interface design, wireframes and prototyping.",
+      members: 16,
+      schedule: "Fridays · 1:00 PM",
+      location: "Online / campus"
     },
-
     {
-        id: 6,
-        name: "Java Programming",
-        category: "Programming",
-        icon: "☕",
-        description: "Practice Java programming and solve coding problems.",
-        leader: "Sara",
-        members: 15,
-        objectives: "Develop programming logic and understand object-oriented programming.",
-        topics: ["Java", "OOP", "Problem Solving"]
+      id: 6,
+      name: "JavaScript Practice Group",
+      category: "Programming",
+      description: "Build confidence with JavaScript fundamentals, DOM manipulation and small projects.",
+      members: 20,
+      schedule: "Sundays · 5:00 PM",
+      location: "Computer lab"
     }
+  ];
 
-];
-
-
-// ==========================================
-// 2. STUDY RESOURCES DATA
-// ==========================================
-
-const resources = [
-
+  const resources = [
     {
-        id: 1,
-        name: "HTML & CSS Learning Guide",
-        description: "Beginner web development resource",
-        icon: "📄",
-        type: "Learning Guide",
-        url: "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      name: "MDN Web Docs",
+      category: "Programming",
+      description: "Documentation and guides for HTML, CSS and JavaScript.",
+      url: "https://developer.mozilla.org/"
     },
-
     {
-        id: 2,
-        name: "JavaScript Documentation",
-        description: "JavaScript tutorials and references",
-        icon: "📘",
-        type: "Documentation",
-        url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+      name: "W3Schools",
+      category: "Programming",
+      description: "Beginner-friendly web development tutorials and examples.",
+      url: "https://www.w3schools.com/"
     },
-
     {
-        id: 3,
-        name: "SQL Learning Resources",
-        description: "Learn SQL and database concepts",
-        icon: "🗄️",
-        type: "Learning Resource",
-        url: "https://www.w3schools.com/sql/"
+      name: "GeeksforGeeks",
+      category: "Computer science",
+      description: "Programming practice, algorithms and computer science explanations.",
+      url: "https://www.geeksforgeeks.org/"
     },
-
     {
-        id: 4,
-        name: "Computer Networking Guide",
-        description: "Networking concepts and tutorials",
-        icon: "🌐",
-        type: "Study Guide",
-        url: "https://www.geeksforgeeks.org/computer-network-tutorials/"
+      name: "SQLBolt",
+      category: "Database",
+      description: "Interactive lessons for learning SQL.",
+      url: "https://sqlbolt.com/"
     },
-
     {
-        id: 5,
-        name: "Figma Design Resources",
-        description: "Learn interface and experience design",
-        icon: "🎨",
-        type: "Design Resource",
-        url: "https://help.figma.com/"
+      name: "Cisco Skills for All",
+      category: "Networking",
+      description: "Free learning paths for networking and cybersecurity.",
+      url: "https://skillsforall.com/"
     },
-
     {
-        id: 6,
-        name: "Java Programming Guide",
-        description: "Java tutorials and documentation",
-        icon: "☕",
-        type: "Documentation",
-        url: "https://docs.oracle.com/en/java/"
+      name: "Figma Learn",
+      category: "Design",
+      description: "Resources for interface design and prototyping.",
+      url: "https://help.figma.com/"
     }
+  ];
 
-];
+  const $ = id => document.getElementById(id);
 
+  let joined = readJoinedGroups();
 
-// ==========================================
-// 3. LOCAL STORAGE
-// ==========================================
-
-const STORAGE_KEY = "studyHubJoinedGroups";
-
-function getJoinedGroups() {
-
+  function readJoinedGroups() {
     try {
-
-        const saved = localStorage.getItem(STORAGE_KEY);
-
-        const parsed = saved ? JSON.parse(saved) : [];
-
-        if (!Array.isArray(parsed)) {
-            return [];
-        }
-
-        return parsed.filter(id =>
-            groups.some(group => group.id === id)
-        );
-
-    } catch (error) {
-
-        console.error("Could not load joined groups:", error);
-
-        return [];
-
+      return JSON.parse(
+        localStorage.getItem("unimateJoinedGroups")
+      ) || [];
+    } catch {
+      return [];
     }
-
-}
-
-let joinedGroups = getJoinedGroups();
-
-
-function saveJoinedGroups() {
-
-    try {
-
-        localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify(joinedGroups)
-        );
-
-    } catch (error) {
-
-        console.error("Could not save joined groups:", error);
-
-    }
-
-}
-
-
-// Display a simulated member count for this browser.
-// This is not a shared count across all students.
-
-function getDisplayedMembers(group) {
-
-    const joined = joinedGroups.includes(group.id);
-
-    return group.members + (joined ? 1 : 0);
-
-}
-
-
-// ==========================================
-// 4. DISPLAY STUDY GROUPS
-// ==========================================
-
-const groupsContainer =
-    document.getElementById("groupsContainer");
-
-
-function displayGroups(groupList = groups) {
-
-    groupsContainer.innerHTML = "";
-
-    const emptyMessage =
-        document.getElementById("emptyMessage");
-
-    emptyMessage.style.display =
-        groupList.length === 0 ? "block" : "none";
-
-
-    groupList.forEach(group => {
-
-        const isJoined =
-            joinedGroups.includes(group.id);
-
-
-        // Group Card
-
-        const card = document.createElement("div");
-
-        card.className = "group-card";
-
-
-        // Group Header
-
-        const top = document.createElement("div");
-
-        top.className = "group-top";
-
-
-        const icon = document.createElement("div");
-
-        icon.className = "group-icon";
-
-        icon.textContent = group.icon;
-
-
-        const category = document.createElement("span");
-
-        category.className = "category-tag";
-
-        category.textContent = group.category;
-
-
-        top.append(icon, category);
-
-
-        // Group Name
-
-        const title = document.createElement("h3");
-
-        title.textContent = group.name;
-
-
-        // Group Description
-
-        const description = document.createElement("p");
-
-        description.className = "group-description";
-
-        description.textContent = group.description;
-
-
-        // Group Information
-
-        const info = document.createElement("div");
-
-        info.className = "group-info";
-
-
-        const memberText = document.createElement("span");
-
-        memberText.textContent =
-            `👥 ${getDisplayedMembers(group)} Members`;
-
-
-        const leaderText = document.createElement("span");
-
-        leaderText.textContent =
-            `By ${group.leader}`;
-
-
-        info.append(memberText, leaderText);
-
-
-        // Buttons
-
-        const buttons = document.createElement("div");
-
-        buttons.className = "group-buttons";
-
-
-        const joinButton = document.createElement("button");
-
-        joinButton.className = isJoined
-            ? "btn btn-danger"
-            : "btn btn-primary";
-
-        joinButton.textContent = isJoined
-            ? "Leave Group"
-            : "Join Group";
-
-
-        joinButton.addEventListener("click", () => {
-
-            toggleGroup(group.id);
-
-        });
-
-
-        const detailsButton =
-            document.createElement("button");
-
-        detailsButton.className = "details-btn";
-
-        detailsButton.textContent = "Details";
-
-
-        detailsButton.addEventListener("click", () => {
-
-            showGroupDetails(group.id);
-
-        });
-
-
-        buttons.append(joinButton, detailsButton);
-
-
-        card.append(
-            top,
-            title,
-            description,
-            info,
-            buttons
-        );
-
-
-        groupsContainer.appendChild(card);
-
-    });
-
-}
-
-
-// ==========================================
-// 5. JOIN AND LEAVE GROUP
-// ==========================================
-
-function toggleGroup(groupId) {
-
-    const group = groups.find(g => g.id === groupId);
-
-    if (!group) return;
-
-
-    const isJoined = joinedGroups.includes(groupId);
-
-
-    if (isJoined) {
-
-        // Leave Group
-
-        joinedGroups = joinedGroups.filter(
-            id => id !== groupId
-        );
-
-        alert(`You have left ${group.name}.`);
-
-    } else {
-
-        // Join Group
-
-        joinedGroups.push(groupId);
-
-        alert(`You have successfully joined ${group.name}!`);
-
-    }
-
-
-    saveJoinedGroups();
-
-    updateStatistics();
-
-    displayGroups();
-
-    displayMyGroups();
-
-}
-
-
-// ==========================================
-// 6. GROUP DETAILS
-// ==========================================
-
-const groupModal =
-    document.getElementById("groupModal");
-
-const modalContent =
-    document.getElementById("modalContent");
-
-
-function showGroupDetails(groupId) {
-
-    const group = groups.find(g => g.id === groupId);
-
-    if (!group) return;
-
-
-    modalContent.innerHTML = "";
-
-
-    // Group Title
-
-    const title = document.createElement("h2");
-
-    title.textContent = `${group.icon} ${group.name}`;
-
-
-    // Description
-
-    const description = document.createElement("p");
-
-    description.textContent = group.description;
-
-
-    // Information Box
-
-    const details = document.createElement("div");
-
-    details.className = "modal-info";
-
-
-    const category = document.createElement("p");
-
-    category.textContent =
-        `Subject: ${group.category}`;
-
-
-    const leader = document.createElement("p");
-
-    leader.textContent =
-        `Group Leader: ${group.leader}`;
-
-
-    const members = document.createElement("p");
-
-    members.textContent =
-        `Members: ${getDisplayedMembers(group)}`;
-
-
-    details.append(category, leader, members);
-
-
-    // Objectives
-
-    const objectiveTitle = document.createElement("h3");
-
-    objectiveTitle.textContent = "Study Objectives";
-
-
-    const objectives = document.createElement("p");
-
-    objectives.textContent = group.objectives;
-
-
-    // Topics
-
-    const topicsTitle = document.createElement("h3");
-
-    topicsTitle.textContent = "Group Topics";
-
-
-    const topics = document.createElement("p");
-
-    topics.textContent =
-        group.topics.join(", ");
-
-
-    modalContent.append(
-        title,
-        description,
-        details,
-        objectiveTitle,
-        objectives,
-        topicsTitle,
-        topics
+  }
+
+  function saveJoinedGroups() {
+    localStorage.setItem(
+      "unimateJoinedGroups",
+      JSON.stringify(joined)
     );
 
+    render();
+  }
 
-    groupModal.classList.add("show");
+  function render() {
 
-}
+    $("totalGroups").textContent = groups.length;
+    $("myGroupsCount").textContent = joined.length;
+    $("totalResources").textContent = resources.length;
 
-
-// ==========================================
-// 7. CLOSE GROUP DETAILS
-// ==========================================
-
-document.getElementById("closeModal")
-    .addEventListener("click", () => {
-
-        groupModal.classList.remove("show");
-
-    });
-
-
-groupModal.addEventListener("click", (event) => {
-
-    if (event.target === groupModal) {
-
-        groupModal.classList.remove("show");
-
-    }
-
-});
-
-
-document.addEventListener("keydown", (event) => {
-
-    if (event.key === "Escape") {
-
-        groupModal.classList.remove("show");
-
-    }
-
-});
-
-
-// ==========================================
-// 8. DISPLAY MY STUDY GROUPS
-// ==========================================
-
-function displayMyGroups() {
-
-    const container =
-        document.getElementById("myGroupsContainer");
-
-    container.innerHTML = "";
-
-
-    const myGroups = groups.filter(group =>
-        joinedGroups.includes(group.id)
-    );
-
-
-    // No Joined Groups
-
-    if (myGroups.length === 0) {
-
-        const message = document.createElement("p");
-
-        message.className = "empty-message";
-
-        message.style.display = "block";
-
-        message.textContent =
-            "You have not joined any study groups yet.";
-
-        container.appendChild(message);
-
-        return;
-
-    }
-
-
-    // Display Joined Groups
-
-    myGroups.forEach(group => {
-
-        const item = document.createElement("div");
-
-        item.className = "my-group-item";
-
-
-        const info = document.createElement("div");
-
-
-        const name = document.createElement("h4");
-
-        name.textContent =
-            `${group.icon} ${group.name}`;
-
-
-        const category = document.createElement("p");
-
-        category.textContent =
-            `${group.category} • ${getDisplayedMembers(group)} Members`;
-
-
-        info.append(name, category);
-
-
-        // Leave Button
-
-        const button = document.createElement("button");
-
-        button.className = "btn btn-danger";
-
-        button.textContent = "Leave";
-
-
-        button.addEventListener("click", () => {
-
-            toggleGroup(group.id);
-
-        });
-
-
-        item.append(info, button);
-
-        container.appendChild(item);
-
-    });
-
-}
-
-
-// ==========================================
-// 9. SEARCH AND FILTER GROUPS
-// ==========================================
-
-const searchInput =
-    document.getElementById("searchInput");
-
-const categoryFilter =
-    document.getElementById("categoryFilter");
-
-
-function filterGroups() {
-
-    const searchText =
-        searchInput.value.toLowerCase().trim();
-
-    const selectedCategory =
-        categoryFilter.value;
-
+    const search = $("searchInput").value.toLowerCase();
+    const category = $("categoryFilter").value;
 
     const filteredGroups = groups.filter(group => {
 
-        const matchesSearch =
+      const matchesCategory =
+        category === "all" || group.category === category;
 
-            group.name.toLowerCase().includes(searchText) ||
+      const text =
+        `${group.name} ${group.description} ${group.category}`.toLowerCase();
 
-            group.description.toLowerCase().includes(searchText) ||
+      return matchesCategory && text.includes(search);
+    });
 
-            group.category.toLowerCase().includes(searchText) ||
+    const groupsContainer = $("groupsContainer");
+    groupsContainer.replaceChildren();
 
-            group.topics.some(topic =>
-                topic.toLowerCase().includes(searchText)
-            );
+    $("emptyMessage").hidden = filteredGroups.length > 0;
 
+    filteredGroups.forEach(group => {
 
-        const matchesCategory =
+      const card = document.createElement("article");
+      card.className = "group-card";
 
-            selectedCategory === "All" ||
+      const title = document.createElement("h3");
+      title.textContent = group.name;
 
-            group.category === selectedCategory;
+      const categoryText = document.createElement("p");
+      categoryText.textContent =
+        `${group.category} · ${group.members} members`;
 
+      const description = document.createElement("p");
+      description.textContent = group.description;
 
-        return matchesSearch && matchesCategory;
+      const button = document.createElement("button");
+      button.className = "btn";
+      button.textContent = "View details";
+
+      button.onclick = () => showDetails(group);
+
+      card.append(
+        title,
+        categoryText,
+        description,
+        button
+      );
+
+      groupsContainer.append(card);
 
     });
 
+    renderMyGroups();
+    renderResources();
+  }
 
-    displayGroups(filteredGroups);
+  function renderMyGroups() {
 
-}
+    const container = $("myGroupsContainer");
+    container.replaceChildren();
 
+    const myGroups = groups.filter(group =>
+      joined.includes(group.id)
+    );
 
-// Search while typing
+    $("myGroupsEmpty").hidden = myGroups.length > 0;
 
-searchInput.addEventListener("input", filterGroups);
+    myGroups.forEach(group => {
 
+      const row = document.createElement("div");
+      row.className = "joined-row";
 
-// Filter when selecting a subject
+      const name = document.createElement("strong");
+      name.textContent = group.name;
 
-categoryFilter.addEventListener("change", filterGroups);
+      const leaveButton = document.createElement("button");
+      leaveButton.className = "btn secondary small";
+      leaveButton.textContent = "Leave group";
 
+      leaveButton.onclick = () => {
+        joined = joined.filter(id => id !== group.id);
+        saveJoinedGroups();
+      };
 
-// ==========================================
-// 10. DISPLAY STUDY RESOURCES
-// ==========================================
+      row.append(name, leaveButton);
+      container.append(row);
 
-function displayResources() {
+    });
+  }
 
-    const container =
-        document.getElementById("resourcesContainer");
+  function renderResources() {
 
-    container.innerHTML = "";
-
+    const container = $("resourcesContainer");
+    container.replaceChildren();
 
     resources.forEach(resource => {
 
-        const card = document.createElement("div");
+      const card = document.createElement("article");
+      card.className = "resource-card";
 
-        card.className = "resource-card";
+      const title = document.createElement("h3");
+      title.textContent = resource.name;
 
+      const description = document.createElement("p");
+      description.textContent = resource.description;
 
-        // Resource Icon
+      const link = document.createElement("a");
+      link.href = resource.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Open resource ↗";
 
-        const icon = document.createElement("div");
-
-        icon.className = "resource-icon";
-
-        icon.textContent = resource.icon;
-
-
-        // Resource Information
-
-        const info = document.createElement("div");
-
-
-        const title = document.createElement("h4");
-
-        title.textContent = resource.name;
-
-
-        const description = document.createElement("p");
-
-        description.textContent = resource.description;
-
-
-        // Resource Link
-
-        const link = document.createElement("a");
-
-        link.href = resource.url;
-
-        link.target = "_blank";
-
-        link.rel = "noopener noreferrer";
-
-        link.textContent = "Open Resource ↗";
-
-
-        info.append(title, description, link);
-
-        card.append(icon, info);
-
-        container.appendChild(card);
+      card.append(title, description, link);
+      container.append(card);
 
     });
+  }
 
-}
+  function showDetails(group) {
 
+    const body = $("modalBody");
+    body.replaceChildren();
 
-// ==========================================
-// 11. UPDATE STATISTICS
-// ==========================================
+    const title = document.createElement("h2");
+    title.textContent = group.name;
 
-function updateStatistics() {
+    const description = document.createElement("p");
+    description.textContent = group.description;
 
-    document.getElementById("totalGroups")
-        .textContent = groups.length;
+    const details = document.createElement("p");
 
+    details.textContent =
+      `${group.category} · ${group.members} members · ` +
+      `${group.schedule} · ${group.location}`;
 
-    document.getElementById("joinedGroups")
-        .textContent = joinedGroups.length;
+    const button = document.createElement("button");
+    button.className = "btn";
 
+    function updateButton() {
+      button.textContent = joined.includes(group.id)
+        ? "Leave group"
+        : "Join group";
+    }
 
-    document.getElementById("totalResources")
-        .textContent = resources.length;
+    updateButton();
 
-}
+    button.onclick = () => {
 
+      if (joined.includes(group.id)) {
+        joined = joined.filter(id => id !== group.id);
+      } else {
+        joined.push(group.id);
+      }
 
-// ==========================================
-// 12. INITIALIZE STUDY GROUPS PAGE
-// ==========================================
+      saveJoinedGroups();
+      updateButton();
+    };
 
-function initializePage() {
+    body.append(
+      title,
+      description,
+      details,
+      button
+    );
 
-    displayGroups();
+    $("groupModal").hidden = false;
+  }
 
-    displayMyGroups();
+  $("searchInput").addEventListener("input", render);
 
-    displayResources();
+  $("categoryFilter").addEventListener("change", render);
 
-    updateStatistics();
+  $("closeModal").addEventListener("click", () => {
+    $("groupModal").hidden = true;
+  });
 
-}
+  $("groupModal").addEventListener("click", event => {
+    if (event.target === $("groupModal")) {
+      $("groupModal").hidden = true;
+    }
+  });
 
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      $("groupModal").hidden = true;
+    }
+  });
 
-// Run the page
+  render();
 
-initializePage();
-
-
-// ==========================================
-// END OF STUDY GROUPS JAVASCRIPT
-// ==========================================
+});
