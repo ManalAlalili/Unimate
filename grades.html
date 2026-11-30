@@ -1,110 +1,82 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Grade Tracker | UniMate</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/grades.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UniMate | Grade Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/grades.css">
 </head>
-<body data-page="grades">
+<body>
 
-<header class="site-header">
-  <a class="brand" href="index.html">
-    <span class="brand-name">UniMate<span class="brand-dot">.</span></span>
-    <span class="brand-tagline">Your university companion</span>
-  </a>
-  <nav class="navigation" aria-label="Main navigation">
-    <a href="index.html" data-page="index">Home</a>
-    <a href="timetable.html" data-page="timetable">Timetable</a>
-    <a href="tasks.html" data-page="tasks">Tasks</a>
-    <a href="study-groups.html" data-page="study-groups">Study Groups</a>
-    <a href="grades.html" data-page="grades">Grade Tracker</a>
-  </nav>
+<header class="header">
+<a href="index.html" class="logo">UniMate<span>.</span></a>
+<nav class="navigation">
+<a href="index.html">🏠 Home</a>
+<a href="timetable.html">📅 Timetable</a>
+<a href="tasks.html">📝 Tasks</a>
+<a href="study-groups.html">👥 Study Groups</a>
+<a href="grades.html" class="active">📊 Grade Tracker</a>
+</nav>
 </header>
 
 <main class="container">
-  <section class="page-intro">
-    <p class="eyebrow">YOUR ACADEMIC JOURNEY</p>
-    <h1>Grade Tracker</h1>
-    <p>Track your grades and celebrate your academic progress.</p>
-  </section>
 
-  <section class="stats-grid three">
-    <article class="panel stat">
-      <span>Total courses</span>
-      <strong id="totalCourses">0</strong>
-    </article>
-    <article class="panel stat">
-      <span>Average grade</span>
-      <strong id="averageGrade">0%</strong>
-    </article>
-    <article class="panel stat">
-      <span>Highest grade</span>
-      <strong id="highestGrade">0%</strong>
-    </article>
-  </section>
+<section class="page-heading">
+<div>
+<h1>📊 Grade Tracker</h1>
+<p>Monitor your academic performance and celebrate your progress!</p>
+</div>
+<div class="welcome-icon">🏆</div>
+</section>
 
-  <section class="panel">
-    <h2 id="gradeFormTitle">Add Course Grade</h2>
+<section class="grade-summary">
+<div class="grade-stat">
+<span>📚</span>
+<h3>Total Subjects</h3>
+<p id="subjectCount">0</p>
+</div>
+<div class="grade-stat">
+<span>⭐</span>
+<h3>Average Grade</h3>
+<p id="averageGrade">0%</p>
+</div>
+<div class="grade-stat">
+<span>🏆</span>
+<h3>Best Grade</h3>
+<p id="bestGrade">0%</p>
+</div>
+</section>
 
-    <form id="gradeForm" class="form-grid two">
-      <label>
-        Course name
-        <input id="courseName" type="text" maxlength="100"
-          placeholder="Enter course name" required>
-      </label>
+<section class="grade-form">
+<h2>➕ Add a Subject</h2>
 
-      <label>
-        Grade (%)
-        <input id="courseGrade" type="number" min="0" max="100"
-          step="0.01" placeholder="0–100" required>
-      </label>
+<form id="gradeForm">
+<label for="subjectName">Subject Name</label>
+<input id="subjectName" type="text" placeholder="e.g. Mathematics" required>
 
-      <div class="form-actions">
-        <button class="btn" type="submit" id="gradeSubmit">Add Course</button>
-        <button class="btn secondary" type="button" id="gradeCancel" hidden>
-          Cancel
-        </button>
-      </div>
-    </form>
+<label for="gradeValue">Grade (%)</label>
+<input id="gradeValue" type="number" min="0" max="100" step="0.01" placeholder="e.g. 85" required>
 
-    <p id="message" class="message" aria-live="polite"></p>
-  </section>
+<button type="submit" id="gradeSubmit">Add Grade</button>
+<button type="button" id="gradeCancel" hidden>Cancel</button>
+</form>
+</section>
 
-  <section class="panel">
-    <h2>My Courses</h2>
-    <div class="table-wrap">
-      <table class="grade-table">
-        <thead>
-          <tr>
-            <th>Course name</th>
-            <th>Grade (%)</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="gradeList"></tbody>
-      </table>
-    </div>
-    <p id="emptyMessage" class="muted">No courses added yet.</p>
-  </section>
+<section class="grades-list">
+<h2>📋 My Grades</h2>
+<div id="gradesContainer"></div>
+</section>
 
-  <section class="panel">
-    <h2>Academic Progress</h2>
-    <p>Your overall average grade</p>
-    <progress id="progressBar" value="0" max="100"></progress>
-    <p id="progressText">0%</p>
-    <p id="motivationText" class="muted">
-      Start by adding your first course!
-    </p>
-  </section>
 </main>
 
 <footer class="footer">
-  © 2026 UniMate. Your university companion.
+<p>💜 Every improvement is worth celebrating!</p>
+<p>© 2026 UniMate.</p>
 </footer>
 
-<script src="js/common.js"></script>
 <script src="js/grades.js"></script>
 </body>
 </html> 
