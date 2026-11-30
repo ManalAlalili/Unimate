@@ -1,73 +1,89 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UniMate | Student Dashboard</title>
-
-    <link rel="stylesheet" href="css/style.css">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Dashboard | UniMate</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
+<body data-page="index">
 
-<body>
-
-<header class="header">
-    <div class="logo">
-        <h1>UniMate<span>.</span></h1>
-        <p>Your university companion</p>
-    </div>
-
-    <nav class="navigation">
-        <a href="index.html" class="active">Home</a>
-        <a href="timetable.html">Timetable</a>
-        <a href="tasks.html">Tasks</a>
-        <a href="study-groups.html">Study Groups</a>
-        <a href="grades.html">Grade Tracker</a>
-    </nav>
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="brand-name">UniMate<span class="brand-dot">.</span></span>
+    <span class="brand-tagline">Your university companion</span>
+  </a>
+  <nav class="navigation" aria-label="Main navigation">
+    <a href="index.html" data-page="index">Home</a>
+    <a href="timetable.html" data-page="timetable">Timetable</a>
+    <a href="tasks.html" data-page="tasks">Tasks</a>
+    <a href="study-groups.html" data-page="study-groups">Study Groups</a>
+    <a href="grades.html" data-page="grades">Grade Tracker</a>
+  </nav>
 </header>
 
-<main>
-    <section class="welcome">
-        <h2>Welcome to UniMate!</h2>
-        <p>Your university life, organized in one place.</p>
-    </section>
+<main class="container">
+  <section class="hero">
+    <p class="eyebrow">YOUR STUDENT SPACE</p>
+    <h1>Welcome to UniMate!</h1>
+    <p>Keep your university life organized in one place.</p>
+    <p class="today" id="dashboardDate"></p>
+  </section>
 
-    <section class="student-stats">
-        <div class="stat-card">
-            <h3>My Timetable</h3>
-            <p>Keep track of your classes and lectures.</p>
-            <a href="timetable.html">View Timetable</a>
-        </div>
+  <section class="dashboard-grid">
+    <article class="panel dashboard-card">
+      <div class="card-icon">🗓️</div>
+      <h2>My Timetable</h2>
+      <p>Keep track of your classes and lectures.</p>
+      <a class="button-link" href="timetable.html">View Timetable</a>
+    </article>
 
-        <div class="stat-card">
-            <h3>My Tasks</h3>
-            <p>Organize assignments and deadlines.</p>
-            <a href="tasks.html">View Tasks</a>
-        </div>
+    <article class="panel dashboard-card">
+      <div class="card-icon">📝</div>
+      <h2>My Tasks</h2>
+      <p>Organize assignments and deadlines.</p>
+      <p class="big-number" id="dashboardTaskCount">0 tasks</p>
+      <a class="button-link" href="tasks.html">View Tasks</a>
+    </article>
 
-        <div class="stat-card">
-            <h3>Study Groups</h3>
-            <p>Find study groups and learning resources.</p>
-            <a href="study-groups.html">Explore Groups</a>
-        </div>
+    <article class="panel dashboard-card">
+      <div class="card-icon">👥</div>
+      <h2>Study Groups</h2>
+      <p>Find study groups and learning resources.</p>
+      <a class="button-link" href="study-groups.html">Explore Groups</a>
+    </article>
 
-        <div class="stat-card">
-            <h3>Grade Tracker</h3>
-            <p>Keep track of your academic progress.</p>
-            <a href="grades.html">View Grades</a>
-        </div>
-    </section>
+    <article class="panel dashboard-card">
+      <div class="card-icon">📊</div>
+      <h2>Grade Tracker</h2>
+      <p>Keep track of your academic progress.</p>
+      <p class="big-number" id="dashboardAverage">—</p>
+      <a class="button-link" href="grades.html">View Grades</a>
+    </article>
+  </section>
+
+  <section class="panel">
+    <h2>Quick overview</h2>
+    <div class="overview-row">
+      <span>Completed tasks</span>
+      <strong id="dashboardCompleted">0</strong>
+    </div>
+    <div class="overview-row">
+      <span>Classes scheduled</span>
+      <strong id="dashboardClasses">0</strong>
+    </div>
+    <div class="overview-row">
+      <span>Courses tracked</span>
+      <strong id="dashboardCourses">0</strong>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
-    <p>© 2026 UniMate. Your university companion.</p>
+  © 2026 UniMate. Your university companion.
 </footer>
 
+<script src="js/common.js"></script>
 <script src="js/dashboard.js"></script>
-
 </body>
 </html>
