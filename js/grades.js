@@ -1,3 +1,4 @@
+// Grade Tracker: Manage subjects, calculate grades, and save academic progress
 
 const gradeForm = document.getElementById("gradeForm");
 const subjectInput = document.getElementById("subjectName");
@@ -151,4 +152,4 @@ gradeCancel.addEventListener("click", function() {
     gradeCancel.hidden = true;
 });
 
-displayGrades(); 
+displayGrades();
