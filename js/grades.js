@@ -1,141 +1,184 @@
-// UniMate Grade Tracker
+document.addEventListener("DOMContentLoaded", () => {
 
-var courses = JSON.parse(localStorage.getItem("unimateCourses")) || [];
-var grades = JSON.parse(localStorage.getItem("unimateGrades")) || [];
+  const $ = id => document.getElementById(id);
+  const form = $("gradeForm");
 
-// Save courses and grades
-function saveGrades() {
-    localStorage.setItem("unimateCourses", JSON.stringify(courses));
-    localStorage.setItem("unimateGrades", JSON.stringify(grades));
-}
+  let grades = readGrades();
+  let editingId = null;
 
-// Add course when the form is submitted
-document.getElementById("gradeForm").addEventListener("submit", addCourse);
+  function readGrades() {
+    try {
+      return JSON.parse(localStorage.getItem("unimateGrades")) || [];
+    } catch {
+      return [];
+    }
+  }
 
-function addCourse(event) {
+  function saveGrades() {
+    localStorage.setItem(
+      "unimateGrades",
+      JSON.stringify(grades)
+    );
+
+    renderGrades();
+  }
+
+  function renderGrades() {
+
+    const list = $("gradeList");
+    list.replaceChildren();
+
+    const count = grades.length;
+
+    const average = count
+      ? grades.reduce(
+          (sum, grade) => sum + Number(grade.grade), 0
+        ) / count
+      : 0;
+
+    const highest = count
+      ? Math.max(...grades.map(grade => Number(grade.grade)))
+      : 0;
+
+    $("totalCourses").textContent = count;
+    $("averageGrade").textContent = average.toFixed(1) + "%";
+    $("highestGrade").textContent = highest.toFixed(1) + "%";
+
+    $("progressBar").value = average;
+    $("progressText").textContent = average.toFixed(1) + "%";
+
+    if (!count) {
+      $("motivationText").textContent =
+        "Start by adding your first course!";
+    } else if (average >= 90) {
+      $("motivationText").textContent =
+        "Excellent work — keep it up!";
+    } else if (average >= 75) {
+      $("motivationText").textContent =
+        "Good progress. Keep working toward your goals.";
+    } else {
+      $("motivationText").textContent =
+        "Every improvement counts. Keep practicing!";
+    }
+
+    $("emptyMessage").hidden = count > 0;
+
+    grades.forEach(grade => {
+
+      const row = document.createElement("tr");
+
+      const nameCell = document.createElement("td");
+      nameCell.textContent = grade.name;
+
+      const gradeCell = document.createElement("td");
+      gradeCell.textContent =
+        Number(grade.grade).toFixed(2) + "%";
+
+      const actionsCell = document.createElement("td");
+
+      const editButton = document.createElement("button");
+      editButton.className = "text-button";
+      editButton.textContent = "Edit";
+
+      editButton.onclick = () => startEdit(grade.id);
+
+      const deleteButton = document.createElement("button");
+      deleteButton.className = "text-button";
+      deleteButton.textContent = "Delete";
+      deleteButton.style.marginLeft = "6px";
+
+      deleteButton.onclick = () => {
+
+        if (confirm("Delete this course grade?")) {
+          grades = grades.filter(item => item.id !== grade.id);
+          saveGrades();
+        }
+
+      };
+
+      actionsCell.append(editButton, deleteButton);
+
+      row.append(
+        nameCell,
+        gradeCell,
+        actionsCell
+      );
+
+      list.append(row);
+
+    });
+  }
+
+  function resetForm() {
+
+    form.reset();
+    editingId = null;
+
+    $("gradeFormTitle").textContent = "Add Course Grade";
+    $("gradeSubmit").textContent = "Add Course";
+    $("gradeCancel").hidden = true;
+  }
+
+  function startEdit(id) {
+
+    const grade = grades.find(item => item.id === id);
+
+    if (!grade) return;
+
+    editingId = id;
+
+    $("courseName").value = grade.name;
+    $("courseGrade").value = grade.grade;
+
+    $("gradeFormTitle").textContent = "Edit Course Grade";
+    $("gradeSubmit").textContent = "Save Changes";
+    $("gradeCancel").hidden = false;
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
+
+  form.addEventListener("submit", event => {
+
     event.preventDefault();
 
-    var courseName = document.getElementById("courseName").value.trim();
-    var courseGrade = parseFloat(document.getElementById("courseGrade").value);
-    var message = document.getElementById("message");
+    const item = {
+      id: editingId || String(Date.now()),
+      name: $("courseName").value.trim(),
+      grade: Number($("courseGrade").value)
+    };
 
-    // Validate user input
-    if (courseName == "" || isNaN(courseGrade) ||
-        courseGrade < 0 || courseGrade > 100) {
-        message.textContent = "Please enter a valid course name and grade.";
-        return;
+    if (
+      !item.name ||
+      !Number.isFinite(item.grade) ||
+      item.grade < 0 ||
+      item.grade > 100
+    ) {
+      $("message").textContent =
+        "Enter a course name and a grade from 0 to 100.";
+
+      return;
     }
 
-    // Store course name and grade
-    courses.push(courseName);
-    grades.push(courseGrade);
+    if (editingId) {
+      grades = grades.map(grade =>
+        grade.id === editingId ? item : grade
+      );
+    } else {
+      grades.push(item);
+    }
 
     saveGrades();
+    resetForm();
 
-    message.textContent = "Course added successfully!";
+    $("message").textContent =
+      "Grade saved successfully.";
+  });
 
-    document.getElementById("gradeForm").reset();
+  $("gradeCancel").addEventListener("click", resetForm);
 
-    displayCourses();
-    calculateGrades();
-}
+  renderGrades();
 
-// Display courses in the table
-function displayCourses() {
-    var gradeList = document.getElementById("gradeList");
-
-    gradeList.innerHTML = "";
-
-    for (var i = 0; i < courses.length; i++) {
-        var row = document.createElement("tr");
-
-        var nameCell = document.createElement("td");
-        nameCell.textContent = courses[i];
-
-        var gradeCell = document.createElement("td");
-        gradeCell.textContent = grades[i] + "%";
-
-        var actionCell = document.createElement("td");
-        var deleteButton = document.createElement("button");
-
-        deleteButton.textContent = "Delete";
-        deleteButton.setAttribute("onclick", "deleteCourse(" + i + ")");
-
-        actionCell.appendChild(deleteButton);
-
-        row.appendChild(nameCell);
-        row.appendChild(gradeCell);
-        row.appendChild(actionCell);
-
-        gradeList.appendChild(row);
-    }
-
-    if (courses.length == 0) {
-        document.getElementById("emptyMessage").style.display = "block";
-    } else {
-        document.getElementById("emptyMessage").style.display = "none";
-    }
-}
-
-// Calculate average and highest grade
-function calculateGrades() {
-    var total = 0;
-    var average = 0;
-    var highest = 0;
-
-    for (var i = 0; i < grades.length; i++) {
-        total += grades[i];
-
-        if (grades[i] > highest) {
-            highest = grades[i];
-        }
-    }
-
-    if (grades.length > 0) {
-        average = total / grades.length;
-    }
-
-    // Update summary cards
-    document.getElementById("totalCourses").textContent = courses.length;
-    document.getElementById("averageGrade").textContent = average.toFixed(2) + "%";
-    document.getElementById("highestGrade").textContent = highest + "%";
-
-    // Update academic progress
-    document.getElementById("progressBar").value = average;
-    document.getElementById("progressText").textContent = average.toFixed(2) + "%";
-
-    // Display motivation message
-    var motivation = document.getElementById("motivationText");
-
-    if (grades.length == 0) {
-        motivation.textContent = "Start by adding your first course!";
-    } else if (average >= 90) {
-        motivation.textContent = "Excellent work! Keep it up!";
-    } else if (average >= 75) {
-        motivation.textContent = "Great progress! Keep studying!";
-    } else if (average >= 60) {
-        motivation.textContent = "Good effort! You can improve!";
-    } else {
-        motivation.textContent = "Keep practicing and never give up!";
-    }
-}
-
-// Delete a course
-function deleteCourse(index) {
-    if (confirm("Are you sure you want to delete this course?")) {
-        courses.splice(index, 1);
-        grades.splice(index, 1);
-
-        saveGrades();
-
-        document.getElementById("message").textContent =
-            "Course deleted successfully!";
-
-        displayCourses();
-        calculateGrades();
-    }
-}
-
-// Display saved courses when the page opens
-displayCourses();
-calculateGrades();
+});
