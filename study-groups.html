@@ -1,151 +1,110 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Study Groups | UniMate</title>
-    <link rel="stylesheet" href="css/study-groups.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Groups | UniMate</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/study-groups.css">
 </head>
-<body>
+<body data-page="study-groups">
 
-    <!-- UNIMATED SHARED HEADER -->
-    <header class="header">
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="brand-name">UniMate<span class="brand-dot">.</span></span>
+    <span class="brand-tagline">Your university companion</span>
+  </a>
+  <nav class="navigation" aria-label="Main navigation">
+    <a href="index.html" data-page="index">Home</a>
+    <a href="timetable.html" data-page="timetable">Timetable</a>
+    <a href="tasks.html" data-page="tasks">Tasks</a>
+    <a href="study-groups.html" data-page="study-groups">Study Groups</a>
+    <a href="grades.html" data-page="grades">Grade Tracker</a>
+  </nav>
+</header>
 
-        <div class="logo">
-            <h1>UniMate<span>.</span></h1>
-            <p>Your university companion</p>
-        </div>
+<main class="container">
+  <section class="page-intro">
+    <p class="eyebrow">LEARN TOGETHER</p>
+    <h1>Study Groups</h1>
+    <p>
+      Connect with students, share knowledge, and achieve your academic
+      goals together.
+    </p>
+  </section>
 
-        <nav class="navigation">
-            <a href="index.html">Home</a>
-            <a href="timetable.html">Timetable</a>
-            <a href="tasks.html">Tasks</a>
-            <a href="study-groups.html" class="active">Study Groups</a>
-            <a href="grades.html">Grade Tracker</a>
-        </nav>
+  <section class="stats-grid three">
+    <article class="panel stat">
+      <span>Available groups</span>
+      <strong id="totalGroups">0</strong>
+    </article>
+    <article class="panel stat">
+      <span>My groups</span>
+      <strong id="myGroupsCount">0</strong>
+    </article>
+    <article class="panel stat">
+      <span>Study resources</span>
+      <strong id="totalResources">0</strong>
+    </article>
+  </section>
 
-    </header>
-
-    <!-- MAIN CONTENT -->
-    <main class="container">
-
-        <section class="page-heading">
-            <div>
-                <p class="eyebrow">LEARN TOGETHER</p>
-                <h2>Study Groups</h2>
-                <p class="page-description">
-                    Connect with students, share knowledge, and achieve your academic goals together.
-                </p>
-            </div>
-        </section>
-
-        <!-- STATISTICS -->
-        <section class="stats">
-            <div class="stat-card">
-                <div class="stat-icon">📚</div>
-                <div>
-                    <h3 id="totalGroups">0</h3>
-                    <p>Available Groups</p>
-                </div>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-icon">👥</div>
-                <div>
-                    <h3 id="myGroupsCount">0</h3>
-                    <p>My Groups</p>
-                </div>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-icon">📖</div>
-                <div>
-                    <h3 id="totalResources">0</h3>
-                    <p>Study Resources</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- EXPLORE GROUPS -->
-        <section class="section">
-            <div class="section-heading">
-                <div>
-                    <h2>Explore Study Groups</h2>
-                    <p>Find a group that matches your courses and interests.</p>
-                </div>
-            </div>
-
-            <div class="filters">
-                <div class="search-box">
-                    <span>🔍</span>
-                    <input
-                        type="text"
-                        id="searchInput"
-                        placeholder="Search study groups..."
-                    >
-                </div>
-
-                <select id="categoryFilter">
-                    <option value="all">All Categories</option>
-                    <option value="Programming">Programming</option>
-                    <option value="Database">Database</option>
-                    <option value="Networking">Networking</option>
-                    <option value="Multimedia">Multimedia</option>
-                    <option value="Design">Design</option>
-                </select>
-            </div>
-
-            <div id="groupsContainer" class="groups-grid"></div>
-
-            <p id="emptyMessage" class="empty-message" hidden>
-                No study groups found. Try another search or category.
-            </p>
-        </section>
-
-        <!-- MY STUDY GROUPS -->
-        <section class="section">
-            <div class="section-heading">
-                <div>
-                    <h2>My Study Groups</h2>
-                    <p>Groups you have joined.</p>
-                </div>
-            </div>
-
-            <div id="myGroupsContainer" class="my-groups-list"></div>
-
-            <p id="myGroupsEmpty" class="empty-message">
-                You haven't joined any study groups yet.
-            </p>
-        </section>
-
-        <!-- STUDY RESOURCES -->
-        <section class="section resources-section">
-            <div class="section-heading">
-                <div>
-                    <h2>Study Resources</h2>
-                    <p>Useful websites and learning materials to support your studies.</p>
-                </div>
-            </div>
-
-            <div id="resourcesContainer" class="resources-grid"></div>
-        </section>
-
-    </main>
-
-    <!-- GROUP DETAILS MODAL -->
-    <div id="groupModal" class="modal-overlay" hidden>
-        <div class="modal-content">
-            <button id="closeModal" class="close-modal" aria-label="Close">&times;</button>
-            <div id="modalBody"></div>
-        </div>
+  <section class="panel">
+    <div class="section-title">
+      <div>
+        <h2>Explore Study Groups</h2>
+        <p class="muted">
+          Find a group that matches your courses and interests.
+        </p>
+      </div>
     </div>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-        <p>© 2026 UniMate. Your university companion.</p>
-    </footer>
+    <div class="task-controls">
+      <input id="searchInput" type="search"
+        placeholder="Search study groups...">
 
-    <script src="js/study-groups.js"></script>
+      <select id="categoryFilter">
+        <option value="all">All categories</option>
+        <option>Programming</option>
+        <option>Database</option>
+        <option>Networking</option>
+        <option>Multimedia</option>
+        <option>Design</option>
+      </select>
+    </div>
+
+    <div id="groupsContainer" class="groups-grid"></div>
+    <p id="emptyMessage" class="muted" hidden>
+      No study groups found. Try another search or category.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>My Study Groups</h2>
+    <div id="myGroupsContainer" class="joined-list"></div>
+    <p id="myGroupsEmpty" class="muted">
+      You haven't joined any study groups yet.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>Study Resources</h2>
+    <div id="resourcesContainer" class="resources-grid"></div>
+  </section>
+</main>
+
+<div id="groupModal" class="modal-overlay" hidden>
+  <div class="modal-content">
+    <button id="closeModal" class="modal-close"
+      aria-label="Close">&times;</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  © 2026 UniMate. Your university companion.
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/study-groups.js"></script>
 </body>
 </html>
