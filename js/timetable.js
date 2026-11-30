@@ -1,146 +1,112 @@
+document.addEventListener("DOMContentLoaded", () => {
 
-/*
-    Name: Sara Alyassi
-    Student ID: U23100998
-*/
+  const days = [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday"
+  ];
 
-const form = document.getElementById("classForm");
-const courseInput = document.getElementById("course");
-const dayInput = document.getElementById("day");
-const startInput = document.getElementById("startTime");
-const endInput = document.getElementById("endTime");
-const classroomInput = document.getElementById("classroom");
+  const $ = id => document.getElementById(id);
 
-const message = document.getElementById("message");
-const submitBtn = document.getElementById("submitBtn");
-const cancelBtn = document.getElementById("cancelBtn");
-const formTitle = document.getElementById("formTitle");
+  const form = $("classForm");
+  const message = $("message");
 
-const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+  let classes = readClasses();
+  let editingId = null;
 
-let classes = JSON.parse(localStorage.getItem("timetableClasses")) || [];
-let editingId = null;
-
-function saveData() {
-    localStorage.setItem("timetableClasses", JSON.stringify(classes));
-}
-
-function showMessage(text, color = "red") {
-    message.textContent = text;
-    message.style.color = color;
-}
-
-function validateInputs() {
-
-    if (endInput.value <= startInput.value) {
-        showMessage("End time must be after start time.");
-        return false;
+  function readClasses() {
+    try {
+      return JSON.parse(localStorage.getItem("unimateTimetable")) || [];
+    } catch {
+      return [];
     }
+  }
 
-    const conflict = classes.some(item =>
-        item.day === dayInput.value &&
-        item.id !== editingId &&
-        startInput.value < item.endTime &&
-        endInput.value > item.startTime
+  function saveClasses() {
+    localStorage.setItem(
+      "unimateTimetable",
+      JSON.stringify(classes)
     );
 
-    if (conflict) {
-        showMessage("You already have a class at this time!");
-        return false;
-    }
+    renderClasses();
+  }
 
-    return true;
-}
-
-form.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    if (!validateInputs()) return;
-
-    const classData = {
-        id: editingId || Date.now(),
-        course: courseInput.value.trim(),
-        day: dayInput.value,
-        startTime: startInput.value,
-        endTime: endInput.value,
-        classroom: classroomInput.value.trim()
-    };
-
-    if (editingId) {
-
-        const index = classes.findIndex(item => item.id === editingId);
-
-        classes[index] = classData;
-
-        showMessage("Class updated successfully!", "green");
-
-    } else {
-
-        classes.push(classData);
-
-        showMessage("Class added successfully!", "green");
-    }
-
-    saveData();
-    displayTimetable();
-    resetForm();
-});
-
-function displayTimetable() {
+  function renderClasses() {
 
     days.forEach(day => {
-        document.getElementById(day).innerHTML = "";
+      $(day).replaceChildren();
     });
+
+    classes
+      .slice()
+      .sort((a, b) => a.start.localeCompare(b.start))
+      .forEach(item => {
+
+        const host = $(item.day);
+
+        if (!host) return;
+
+        const card = document.createElement("article");
+        card.className = "class-card";
+
+        const name = document.createElement("strong");
+        name.textContent = item.course;
+
+        const time = document.createElement("small");
+        time.textContent = `${item.start} – ${item.end}`;
+
+        const room = document.createElement("small");
+        room.textContent = item.classroom
+          ? `Room: ${item.classroom}`
+          : "Room not specified";
+
+        const actions = document.createElement("div");
+        actions.className = "item-actions";
+
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.textContent = "Edit";
+        editButton.onclick = () => startEdit(item.id);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.textContent = "Delete";
+        deleteButton.className = "danger";
+
+        deleteButton.onclick = () => {
+          if (confirm("Delete this class?")) {
+            classes = classes.filter(c => c.id !== item.id);
+            saveClasses();
+          }
+        };
+
+        actions.append(editButton, deleteButton);
+        card.append(name, time, room, actions);
+        host.append(card);
+      });
 
     days.forEach(day => {
-
-        const dayClasses = classes
-            .filter(item => item.day === day)
-            .sort((a, b) => a.startTime.localeCompare(b.startTime));
-
-        const container = document.getElementById(day);
-
-        if (dayClasses.length === 0) {
-            container.innerHTML = '<p class="empty">No classes yet</p>';
-        }
-
-        dayClasses.forEach(item => {
-
-            const card = document.createElement("div");
-            card.className = "class-card";
-
-            const title = document.createElement("h4");
-            title.textContent = item.course;
-
-            const time = document.createElement("p");
-            time.textContent = `${item.startTime} - ${item.endTime}`;
-
-            const room = document.createElement("p");
-            room.textContent = `Room: ${item.classroom || "Not specified"}`;
-
-            const buttons = document.createElement("div");
-            buttons.className = "card-buttons";
-
-            const editBtn = document.createElement("button");
-            editBtn.textContent = "Edit";
-            editBtn.className = "edit-btn";
-            editBtn.addEventListener("click", () => editClass(item.id));
-
-            const deleteBtn = document.createElement("button");
-            deleteBtn.textContent = "Delete";
-            deleteBtn.className = "delete-btn";
-            deleteBtn.addEventListener("click", () => deleteClass(item.id));
-
-            buttons.append(editBtn, deleteBtn);
-            card.append(title, time, room, buttons);
-
-            container.appendChild(card);
-        });
+      if (!$(day).children.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty";
+        empty.textContent = "No classes";
+        $(day).append(empty);
+      }
     });
-}
+  }
 
-function editClass(id) {
+  function resetForm() {
+    form.reset();
+    editingId = null;
+
+    $("formTitle").textContent = "Add New Class";
+    $("submitBtn").textContent = "Add Class";
+    $("cancelBtn").hidden = true;
+  }
+
+  function startEdit(id) {
 
     const item = classes.find(c => c.id === id);
 
@@ -148,41 +114,86 @@ function editClass(id) {
 
     editingId = id;
 
-    courseInput.value = item.course;
-    dayInput.value = item.day;
-    startInput.value = item.startTime;
-    endInput.value = item.endTime;
-    classroomInput.value = item.classroom;
+    $("course").value = item.course;
+    $("day").value = item.day;
+    $("startTime").value = item.start;
+    $("endTime").value = item.end;
+    $("classroom").value = item.classroom;
 
-    submitBtn.textContent = "Update Class";
-    formTitle.textContent = "Edit Class";
-    cancelBtn.hidden = false;
+    $("formTitle").textContent = "Edit Class";
+    $("submitBtn").textContent = "Save Changes";
+    $("cancelBtn").hidden = false;
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
-}
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
 
-function deleteClass(id) {
+  form.addEventListener("submit", event => {
 
-    if (!confirm("Are you sure you want to delete this class?")) return;
+    event.preventDefault();
 
-    classes = classes.filter(item => item.id !== id);
+    const item = {
+      id: editingId || String(Date.now()),
+      course: $("course").value.trim(),
+      day: $("day").value,
+      start: $("startTime").value,
+      end: $("endTime").value,
+      classroom: $("classroom").value.trim()
+    };
 
-    saveData();
-    displayTimetable();
+    if (item.end <= item.start) {
+      message.textContent = "End time must be later than start time.";
+      message.style.color = "var(--red)";
+      return;
+    }
 
-    showMessage("Class deleted successfully!", "green");
-}
+    const conflict = classes.some(c =>
+      c.id !== editingId &&
+      c.day === item.day &&
+      item.start < c.end &&
+      item.end > c.start
+    );
 
-function resetForm() {
+    if (conflict) {
+      message.textContent =
+        "This class overlaps with another class on the same day.";
 
-    form.reset();
-    editingId = null;
+      message.style.color = "var(--red)";
+      return;
+    }
 
-    submitBtn.textContent = "Add Class";
-    formTitle.textContent = "Add New Class";
-    cancelBtn.hidden = true;
-}
+    if (editingId) {
+      classes = classes.map(c =>
+        c.id === editingId ? item : c
+      );
+    } else {
+      classes.push(item);
+    }
 
-cancelBtn.addEventListener("click", resetForm);
+    saveClasses();
+    resetForm();
 
-displayTimetable();
+    message.textContent = "Class saved successfully.";
+    message.style.color = "var(--green)";
+  });
+
+  $("cancelBtn").addEventListener("click", resetForm);
+
+  $("clearSchedule").addEventListener("click", () => {
+
+    if (
+      classes.length &&
+      confirm("Clear your entire timetable?")
+    ) {
+      classes = [];
+      saveClasses();
+      resetForm();
+    }
+
+  });
+
+  renderClasses();
+
+});
