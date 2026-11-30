@@ -1,27 +1,6 @@
-
-/* =========================================
-   UNIMATE - SHARED WEBSITE DESIGN
-   ========================================= */
-
-/* Google Font fallback and global settings */
-:root {
-    --navy: #071B4D;
-    --purple: #7C83F5;
-    --lavender: #A9A8FF;
-    --light-lavender: #D7C8F4;
-    --pink: #EBC6E5;
-    --coral: #F59A82;
-    --mint: #78D7C4;
-    --cream: #FAF8F4;
-
-    --text: #252B45;
-    --muted: #777D96;
-    --white: #FFFFFF;
-    --border: #ECEAF5;
-
-    --shadow: 0 8px 28px rgba(7, 27, 77, 0.07);
-    --radius: 20px;
-}
+/* =================================
+   1. GENERAL SETTINGS
+================================= */
 
 * {
     margin: 0;
@@ -29,577 +8,392 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
 body {
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-    background: var(--cream);
-    color: var(--text);
+    font-family: Arial, sans-serif;
+    background-color: #faf8f5;
+    color: #333;
     line-height: 1.6;
-    min-height: 100vh;
 }
 
-/* =========================================
-   HEADER & NAVIGATION
-   ========================================= */
+a {
+    text-decoration: none;
+}
+
+/* =================================
+   2. SHARED HEADER AND LOGO
+================================= */
 
 .header {
     width: 100%;
-    background: var(--white);
-    padding: 18px 6%;
+    background-color: white;
+    color: #0b1d50;
+    padding: 25px 9%;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 25px;
+    align-items: center;
     flex-wrap: wrap;
-    border-bottom: 1px solid var(--border);
+    gap: 20px;
+    border-bottom: 1px solid #eee;
 }
 
-.logo {
-    color: var(--navy);
-    font-size: 27px;
+.logo h1 {
+    font-size: 42px;
     font-weight: 800;
-    letter-spacing: -1px;
-    text-decoration: none;
+    color: #0b1d50;
+    margin: 0;
+    line-height: 1.2;
 }
+
+.logo h1 span {
+    color: #625cf0;
+}
+
+.logo p {
+    font-size: 20px;
+    font-weight: bold;
+    color: #0b1d50;
+    margin-top: 8px;
+}
+
+/* NAVIGATION */
 
 .navigation {
     display: flex;
     align-items: center;
-    gap: 10px;
+    justify-content: center;
     flex-wrap: wrap;
+    gap: 30px;
 }
 
 .navigation a {
-    color: var(--navy);
+    color: #0b1d50;
     text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    padding: 10px 15px;
-    border-radius: 12px;
-    transition: 0.25s ease;
+    font-size: 15px;
+    font-weight: bold;
+    transition: color 0.2s ease;
 }
 
-.navigation a:hover {
-    background: #F0EEFF;
-    color: var(--purple);
+.navigation a:hover,
+.navigation a.active {
+    color: #625cf0;
 }
 
-/* =========================================
-   WELCOME SECTION
-   ========================================= */
+/* =================================
+   3. MAIN CONTAINERS
+================================= */
 
-.welcome {
-    margin: 30px auto;
-    width: 88%;
+.container {
+    width: 90%;
     max-width: 1200px;
+    margin: 40px auto;
+}
+
+main {
+    width: 100%;
+}
+
+/* =================================
+   4. PAGE HEADINGS
+================================= */
+
+.page-heading {
+    background: linear-gradient(120deg, #0b1d50, #7774ed);
+    color: white;
     padding: 45px;
-    background: linear-gradient(
-        120deg,
-        var(--navy),
-        #303D82,
-        var(--purple)
-    );
-    color: var(--white);
-    border-radius: 25px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-    box-shadow: var(--shadow);
+    border-radius: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
 }
 
-.welcome h1 {
-    font-size: 34px;
-    font-weight: 800;
-    margin-bottom: 10px;
-    color: var(--white);
+.page-heading h1 {
+    color: white;
+    font-size: 30px;
+    margin-bottom: 12px;
 }
 
-.welcome p {
-    color: #E8E8FF;
+.page-heading p {
+    color: #f0efff;
     font-size: 16px;
 }
 
-.welcome-icon {
-    font-size: 65px;
-    flex-shrink: 0;
-}
-
-.welcome-text {
-    max-width: 700px;
-}
-
-/* =========================================
-   MAIN DASHBOARD CONTAINER
-   ========================================= */
-
-.dashboard,
-.task-dashboard,
-.container {
-    width: 88%;
-    max-width: 1200px;
-    margin: 30px auto;
-}
-
-.section-heading {
-    color: var(--navy);
-    font-size: 23px;
-    font-weight: 750;
+h2 {
+    color: #0b1d50;
     margin-bottom: 20px;
 }
 
-/* =========================================
-   STUDENT STATS
-   ========================================= */
+/* =================================
+   5. FORMS
+================================= */
 
-.student-stats,
-.grade-summary,
-.task-summary {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin: 25px auto;
-    width: 88%;
-    max-width: 1200px;
-}
-
-.stat-card,
-.grade-card,
-.task-stat {
-    background: var(--white);
-    padding: 28px 22px;
-    border-radius: var(--radius);
-    text-align: center;
-    box-shadow: var(--shadow);
-    border: 1px solid var(--border);
-    transition: transform 0.25s ease;
-}
-
-.stat-card:hover,
-.grade-card:hover,
-.task-stat:hover {
-    transform: translateY(-4px);
-}
-
-.stat-card h3,
-.grade-card h3,
-.task-stat h3 {
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 10px;
-}
-
-.stat-card p,
-.grade-card p,
-.task-stat p {
-    color: var(--navy);
-    font-size: 30px;
-    font-weight: 800;
-}
-
-/* =========================================
-   DASHBOARD OVERVIEW CARDS
-   ========================================= */
-
-.overview {
-    width: 88%;
-    max-width: 1200px;
-    margin: 35px auto;
-}
-
-.overview h2 {
-    color: var(--navy);
-    margin-bottom: 20px;
-}
-
-.card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 25px;
-    box-shadow: var(--shadow);
-}
-
-.card-icon {
-    font-size: 30px;
-    margin-bottom: 12px;
-}
-
-.card h3 {
-    color: var(--navy);
-    font-size: 19px;
-    margin-bottom: 8px;
-}
-
-.card p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.card-link {
-    display: inline-block;
-    margin-top: 15px;
-    color: var(--purple);
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.card-link:hover {
-    text-decoration: underline;
-}
-
-/* =========================================
-   PROGRESS SECTION
-   ========================================= */
-
-.progress-section {
-    background: var(--white);
-    width: 88%;
-    max-width: 1200px;
-    margin: 30px auto;
-    padding: 28px;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-}
-
-.progress-info {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 12px;
-    color: var(--navy);
-    font-weight: 700;
-}
-
-.progress-bar {
-    width: 100%;
-    height: 13px;
-    background: #ECEAF8;
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-.progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(
-        90deg,
-        var(--purple),
-        var(--pink)
-    );
-    border-radius: 20px;
-    transition: width 0.4s ease;
-}
-
-/* =========================================
-   DASHBOARD CONTENT
-   ========================================= */
-
-.dashboard-content {
-    width: 88%;
-    max-width: 1200px;
-    margin: 35px auto;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
-}
-
-.content-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    padding: 25px;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-}
-
-.content-card h2 {
-    color: var(--navy);
-    font-size: 20px;
-    margin-bottom: 15px;
-}
-
-.empty-state {
-    text-align: center;
-    padding: 25px 10px;
-    color: var(--muted);
-}
-
-/* =========================================
-   ACHIEVEMENTS & BADGES
-   ========================================= */
-
-.achievements {
-    width: 88%;
-    max-width: 1200px;
-    margin: 35px auto;
-    padding: 28px;
-    background: var(--white);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-}
-
-.achievements h2 {
-    color: var(--navy);
-    margin-bottom: 20px;
-}
-
-.badge-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.achievement-badge {
-    background: #F0EEFF;
-    color: var(--navy);
-    border-radius: 15px;
-    padding: 15px 20px;
-    font-weight: 600;
-}
-
-/* =========================================
-   MOTIVATIONAL QUOTE
-   ========================================= */
-
-.motivation {
-    width: 88%;
-    max-width: 1200px;
-    margin: 30px auto;
+.form-section {
+    background-color: white;
     padding: 30px;
-    background: #F0EEFF;
-    border-radius: var(--radius);
-    text-align: center;
+    border-radius: 14px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
 }
 
-.motivation p {
-    color: var(--navy);
-    font-size: 17px;
-    font-weight: 600;
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 22px;
 }
 
-/* =========================================
-   BUTTONS
-   ========================================= */
+.form-grid div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
 
-button,
-.quote-button {
-    border: none;
-    background: var(--purple);
-    color: var(--white);
-    padding: 12px 22px;
-    border-radius: 12px;
+label {
+    font-weight: bold;
+    color: #26345d;
     font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: 0.25s ease;
-    font-family: inherit;
 }
-
-button:hover,
-.quote-button:hover {
-    background: var(--navy);
-    transform: translateY(-2px);
-}
-
-button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-/* =========================================
-   FORMS & INPUTS
-   ========================================= */
 
 input,
 select,
 textarea {
     width: 100%;
-    padding: 13px 15px;
-    border: 1px solid #DCD9EC;
-    border-radius: 11px;
-    background: var(--white);
-    color: var(--text);
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
     font-size: 14px;
-    font-family: inherit;
-    outline: none;
-    transition: border 0.2s ease;
+    background-color: white;
+    font-family: Arial, sans-serif;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-    border-color: var(--purple);
-    box-shadow: 0 0 0 3px rgba(124, 131, 245, 0.12);
+    outline: none;
+    border-color: #6964ed;
+    box-shadow: 0 0 0 2px rgba(105,100,237,0.12);
 }
 
-label {
-    display: block;
-    color: var(--navy);
-    font-weight: 650;
+/* =================================
+   6. BUTTONS
+================================= */
+
+button {
+    background-color: #625cf0;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    transition: background-color 0.2s ease;
+}
+
+button:hover {
+    background-color: #4943d5;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.cancel-btn {
+    background-color: #777;
+}
+
+.cancel-btn:hover {
+    background-color: #555;
+}
+
+#message,
+#taskMessage {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* =================================
+   7. TIMETABLE
+================================= */
+
+.schedule-section {
+    background-color: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.timetable {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.day-column {
+    background-color: #f5f5ff;
+    padding: 12px;
+    border-radius: 10px;
+    min-height: 230px;
+    min-width: 0;
+}
+
+.day-column h3 {
+    text-align: center;
+    color: #0b1d50;
+    padding: 13px 5px;
+    border-bottom: 2px solid #dcdafa;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+/* CLASS CARDS */
+
+.class-card {
+    background-color: white;
+    border-left: 4px solid #7774ed;
+    padding: 13px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 7px rgba(0,0,0,0.06);
+    overflow-wrap: anywhere;
+}
+
+.class-card h4 {
+    color: #0b1d50;
+    margin-bottom: 9px;
+}
+
+.class-card p {
+    font-size: 13px;
     margin-bottom: 7px;
 }
 
-/* =========================================
-   TABLES
-   ========================================= */
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: var(--white);
-    border-radius: 12px;
-    overflow: hidden;
+.card-buttons {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
 }
 
-th {
-    background: #F0EEFF;
-    color: var(--navy);
-    padding: 14px;
-    text-align: left;
+.edit-btn {
+    background-color: #4299a8;
+    margin-top: 8px;
+    padding: 8px 12px;
 }
 
-td {
-    padding: 14px;
-    border-bottom: 1px solid var(--border);
+.delete-btn {
+    background-color: #dc6262;
+    margin-top: 8px;
+    padding: 8px 12px;
 }
 
-tr:hover td {
-    background: #FCFBFF;
-}
-
-/* =========================================
-   FOOTER
-   ========================================= */
-
-.footer {
-    margin-top: 60px;
-    padding: 25px;
-    background: var(--navy);
-    color: var(--white);
+.empty {
+    color: #999;
     text-align: center;
     font-size: 13px;
+    padding: 15px 0;
+}
+
+/* =================================
+   8. COMMON CARDS
+================================= */
+
+.card,
+.task-stat,
+.stat-card {
+    background-color: white;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+/* =================================
+   9. FOOTER
+================================= */
+
+.footer {
+    background-color: #0b1d50;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
 }
 
 .footer p {
-    color: #E4E5FF;
+    margin: 5px 0;
 }
 
-/* =========================================
-   RESPONSIVE DESIGN - TABLETS
-   ========================================= */
+/* =================================
+   10. TABLET RESPONSIVENESS
+================================= */
 
 @media (max-width: 900px) {
-    .header {
-        justify-content: center;
-    }
-
-    .student-stats,
-    .grade-summary,
-    .task-summary {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .welcome {
-        padding: 30px;
-    }
-
-    .welcome h1 {
-        font-size: 28px;
-    }
-}
-
-/* =========================================
-   RESPONSIVE DESIGN - MOBILE
-   ========================================= */
-
-@media (max-width: 600px) {
-    body {
-        font-size: 14px;
-    }
 
     .header {
-        padding: 18px 5%;
-        flex-direction: column;
-        gap: 12px;
+        padding: 22px 5%;
     }
 
-    .logo {
-        font-size: 25px;
+    .timetable {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .navigation {
-        justify-content: center;
-        gap: 4px;
+        gap: 18px;
+    }
+}
+
+/* =================================
+   11. MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 550px) {
+
+    .header {
+        flex-direction: column;
+        text-align: center;
     }
 
-    .navigation a {
-        font-size: 12px;
-        padding: 8px 9px;
+    .logo h1 {
+        font-size: 34px;
     }
 
-    .welcome {
-        width: 92%;
-        margin: 20px auto;
-        padding: 27px 22px;
-        border-radius: 20px;
+    .logo p {
+        font-size: 16px;
     }
 
-    .welcome h1 {
-        font-size: 25px;
-    }
-
-    .welcome p {
-        font-size: 14px;
-    }
-
-    .welcome-icon {
-        font-size: 42px;
-    }
-
-    .student-stats,
-    .grade-summary,
-    .task-summary {
-        width: 92%;
-        grid-template-columns: repeat(2, 1fr);
+    .navigation {
         gap: 12px;
     }
 
-    .stat-card,
-    .grade-card,
-    .task-stat {
-        padding: 20px 12px;
+    .navigation a {
+        font-size: 13px;
     }
 
-    .stat-card p,
-    .grade-card p,
-    .task-stat p {
-        font-size: 23px;
+    .container {
+        width: 94%;
+        margin: 25px auto;
     }
 
-    .dashboard-content {
-        width: 92%;
+    .page-heading {
+        padding: 28px;
+    }
+
+    .page-heading h1 {
+        font-size: 24px;
+    }
+
+    .form-grid,
+    .timetable {
         grid-template-columns: 1fr;
     }
 
-    .overview,
-    .progress-section,
-    .achievements,
-    .motivation,
-    .container,
-    .task-dashboard {
-        width: 92%;
-    }
-
-    .progress-section,
-    .achievements {
+    .form-section,
+    .schedule-section {
         padding: 20px;
     }
 
-    .section-heading {
-        font-size: 20px;
+    .form-buttons {
+        flex-wrap: wrap;
     }
 }
+```
