@@ -39,4 +39,4 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("dashboardAverage").textContent =
     average === null ? "No grades yet" : `${average.toFixed(1)}% average`;
 
-});
+}); 
