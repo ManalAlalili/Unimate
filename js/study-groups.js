@@ -1,3 +1,4 @@
+
 const groups = [
     {
         id: 1,
@@ -386,4 +387,4 @@ function initializePage() {
     updateStatistics();
 }
 
-initializePage(); 
+initializePage();
